@@ -1,0 +1,11 @@
+{
+  "dashboard": "Dashboard",
+  "management": "Manajemen",
+  "users": "Pengguna",
+  "roles": "Peran & Izin",
+  "settings": "Pengaturan",
+  "systemName": "RBAC Admin",
+  "systemVersion": "v1.0",
+  "profile": "Profil",
+  "logout": "Keluar"
+}
