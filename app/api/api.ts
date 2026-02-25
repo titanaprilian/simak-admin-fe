@@ -3,6 +3,7 @@ export const API_URL = process.env.NEXT_PUBLIC_API_URL;
 export const API_ENDPOINTS = {
   AUTH: {
     LOGIN: `${API_URL}/auth/login`,
+    LOGINID: `${API_URL}/auth/login-id`,
     LOGOUT: `${API_URL}/auth/logout`,
     ME: `${API_URL}/auth/me`,
     REFRESH: `${API_URL}/auth/refresh`,
@@ -24,6 +25,21 @@ export const API_ENDPOINTS = {
     ROLES_DELETE: (id: string) => `${API_URL}/rbac/roles/${id}`,
     ROLES_ME: `${API_URL}/rbac/roles/me`,
     FEATURES: `${API_URL}/rbac/features`,
+  },
+  FACULTIES: {
+    LIST: `${API_URL}/faculties`,
+    OPTIONS: `${API_URL}/faculties/options`,
+    CREATE: `${API_URL}/faculties`,
+    GET_BY_ID: (id: string) => `${API_URL}/faculties/${id}`,
+    UPDATE: (id: string) => `${API_URL}/faculties/${id}`,
+    DELETE: (id: string) => `${API_URL}/faculties/${id}`,
+  },
+  STUDY_PROGRAMS: {
+    LIST: `${API_URL}/study-programs`,
+    CREATE: `${API_URL}/study-programs`,
+    GET_BY_ID: (id: string) => `${API_URL}/study-programs/${id}`,
+    UPDATE: (id: string) => `${API_URL}/study-programs/${id}`,
+    DELETE: (id: string) => `${API_URL}/study-programs/${id}`,
   },
   DASHBOARD: {
     LIST: `${API_URL}/dashboard`,

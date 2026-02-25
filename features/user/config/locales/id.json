@@ -1,7 +1,7 @@
 {
   "label": "pengguna",
   "pageTitle": "Kelola Pengguna",
-  "description": "Kelola akun pengguna dan izin mereka",
+  "description": "Kelola akun pengguna dan hak akses mereka",
   "filterDescription": "Cari dan filter pengguna",
   "searchPlaceholder": "Cari pengguna...",
   "button": {
@@ -28,8 +28,9 @@
   },
   "fields": {
     "name": "Nama",
+    "nik": "NIK",
     "email": "Email",
-    "role": "Peran",
+    "role": "Jabatan",
     "status": "Status"
   },
   "pagination": {
@@ -40,6 +41,10 @@
     "name": {
       "label": "Nama Lengkap",
       "placeholder": "Masukkan nama lengkap"
+    },
+    "nik": {
+      "label": "NIK",
+      "placeholder": "Masukkan NIK"
     },
     "email": {
       "label": "Alamat Email",
@@ -52,8 +57,8 @@
       "hintEdit": "Kosongkan jika tidak ingin mengubah kata sandi"
     },
     "role": {
-      "label": "Peran",
-      "placeholder": "Pilih peran"
+      "label": "Jabatan",
+      "placeholder": "Pilih jabatan"
     },
     "status": {
       "label": "Status",
@@ -66,8 +71,9 @@
   "table": {
     "no": "No",
     "name": "Nama",
+    "nik": "NIK",
     "email": "Email",
-    "role": "Peran",
+    "role": "Jabatan",
     "status": "Status",
     "createdAt": "Dibuat Pada",
     "actions": "Aksi",

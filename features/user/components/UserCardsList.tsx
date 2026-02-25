@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "@/lib/i18n/useTranslation";
-import { Eye, Pencil, Trash2, Circle, Mail, Shield, Calendar } from "lucide-react";
+import { Eye, Pencil, Trash2, Circle, Shield, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
@@ -48,7 +48,9 @@ export function UserCard({
             </span>
             <div>
               <p className="font-semibold text-base">{user.name}</p>
-              <p className="text-sm text-muted-foreground">{user.email}</p>
+              <p className="text-sm text-muted-foreground">
+                {t("user.table.nik")}: {user.loginId || "-"}
+              </p>
             </div>
           </div>
           <Badge variant={user.isActive ? "default" : "destructive"}>

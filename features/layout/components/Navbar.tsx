@@ -15,6 +15,18 @@ import {
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useTranslations } from "@/lib/i18n/useTranslation";
 
+function getDisplayName(name?: string, roleName?: string): string {
+  if (name) return name;
+  if (roleName?.toLowerCase() === "superadmin") return "superAdmin";
+  return "User";
+}
+
+function getDisplayInitial(name?: string, roleName?: string): string {
+  if (name) return name.charAt(0).toUpperCase();
+  if (roleName?.toLowerCase() === "superadmin") return "S";
+  return "U";
+}
+
 /**
  * Navbar component for authenticated pages.
  * Displays page title (optional), hamburger menu (mobile), and user profile dropdown.
@@ -38,6 +50,9 @@ export function Navbar({
 }) {
   const { user, logout } = useAuth();
   const t = useTranslations();
+
+  const displayName = getDisplayName(user?.name, user?.roleName);
+  const displayInitial = getDisplayInitial(user?.name, user?.roleName);
 
   return (
     <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b bg-background px-6">
@@ -65,11 +80,11 @@ export function Navbar({
             <Button variant="ghost" className="flex items-center gap-3 px-2">
               <Avatar>
                 <AvatarFallback className="bg-branding-dark text-white">
-                  {user?.name?.charAt(0).toUpperCase() || "U"}
+                  {displayInitial}
                 </AvatarFallback>
               </Avatar>
               <div className="hidden text-left md:block">
-                <p className="text-sm font-medium">{user?.name || "User"}</p>
+                <p className="text-sm font-medium">{displayName}</p>
                 <p className="text-xs text-muted-foreground">
                   {user?.email || ""}
                 </p>

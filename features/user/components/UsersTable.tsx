@@ -50,6 +50,9 @@ const TableSkeleton = () => (
           <Skeleton className="h-4 w-[120px]" />
         </TableCell>
         <TableCell className="px-4 py-3">
+          <Skeleton className="h-4 w-[120px]" />
+        </TableCell>
+        <TableCell className="px-4 py-3">
           <Skeleton className="h-4 w-[180px]" />
         </TableCell>
         <TableCell className="px-4 py-3">
@@ -98,6 +101,7 @@ export function UsersTable({
   const canEdit = permissions?.canUpdate ?? true;
   const canDelete = permissions?.canDelete ?? true;
   const showActions = canView || canEdit || canDelete;
+  const noResultsColSpan = showActions ? 8 : 7;
 
   const handleView = async (user: User) => {
     setViewingId(user.id);
@@ -120,6 +124,9 @@ export function UsersTable({
                 </TableHead>
                 <TableHead className="min-w-[120px] px-4 py-3">
                   {t(tableConfig.name)}
+                </TableHead>
+                <TableHead className="min-w-[140px] px-4 py-3">
+                  {t(tableConfig.nik)}
                 </TableHead>
                 <TableHead className="min-w-[180px] px-4 py-3">
                   {t(tableConfig.email)}
@@ -146,7 +153,7 @@ export function UsersTable({
               ) : data.length === 0 ? (
                 <TableRow>
                   <TableCell
-                    colSpan={7}
+                    colSpan={noResultsColSpan}
                     className="h-24 text-center text-muted-foreground"
                   >
                     {t(tableConfig.noResults)}
@@ -162,6 +169,9 @@ export function UsersTable({
                     </TableCell>
                     <TableCell className="font-medium px-4 py-3">
                       {user.name}
+                    </TableCell>
+                    <TableCell className="text-muted-foreground px-4 py-3">
+                      {user.loginId || "-"}
                     </TableCell>
                     <TableCell className="text-muted-foreground px-4 py-3">
                       {user.email}

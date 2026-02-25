@@ -41,20 +41,22 @@ export function LoginForm() {
         </div>
         <form onSubmit={onSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="email">{t(authConfig.form.email.labelKey)}</Label>
+            <Label htmlFor="nik">{t(authConfig.form.nik.labelKey)}</Label>
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
-                id="email"
-                type="email"
-                placeholder={t(authConfig.form.email.placeholderKey)}
-                {...register("email", { onChange: clearRootError })}
+                id="nik"
+                type="text"
+                placeholder={t(authConfig.form.nik.placeholderKey)}
+                {...register("loginId", { onChange: clearRootError })}
                 className="pl-10"
                 disabled={isLoading}
               />
             </div>
-            {errors.email && (
-              <p className="text-sm text-destructive">{errors.email.message}</p>
+            {errors.loginId && (
+              <p className="text-sm text-destructive">
+                {errors.loginId.message}
+              </p>
             )}
           </div>
           <div className="space-y-2">

@@ -1,0 +1,63 @@
+{
+  "label": "fakultas",
+  "pageTitle": "Kelola Fakultas",
+  "description": "Kelola fakultas dan informasinya",
+  "filterDescription": "Cari dan filter fakultas",
+  "searchPlaceholder": "Cari fakultas...",
+  "button": {
+    "view": "Lihat",
+    "edit": "Edit",
+    "delete": "Hapus"
+  },
+  "add": {
+    "title": "Tambah Fakultas Baru",
+    "description": "Isi informasi di bawah untuk membuat fakultas baru."
+  },
+  "edit": {
+    "title": "Edit Fakultas",
+    "description": "Perbarui informasi fakultas di bawah."
+  },
+  "view": {
+    "title": "Detail Fakultas",
+    "description": "Lihat informasi fakultas."
+  },
+  "delete": {
+    "title": "Hapus Fakultas",
+    "description": "Apakah Anda yakin ingin menghapus fakultas ini? Tindakan ini tidak dapat dibatalkan.",
+    "confirmButton": "Hapus Fakultas"
+  },
+  "fields": {
+    "code": "Kode Fakultas",
+    "name": "Nama",
+    "description": "Deskripsi"
+  },
+  "pagination": {
+    "showing": "Menampilkan {start} hingga {end} dari {total} entri",
+    "rows": "Baris"
+  },
+  "form": {
+    "code": {
+      "label": "Kode Fakultas",
+      "placeholder": "Masukkan kode fakultas"
+    },
+    "name": {
+      "label": "Nama Fakultas",
+      "placeholder": "Masukkan nama fakultas"
+    },
+    "description": {
+      "label": "Deskripsi",
+      "placeholder": "Masukkan deskripsi (opsional)"
+    },
+    "resetButton": "Reset",
+    "saveButton": "Simpan Perubahan",
+    "savingText": "Menyimpan..."
+  },
+  "table": {
+    "no": "No",
+    "code": "Kode Fakultas",
+    "name": "Nama",
+    "createdAt": "Dibuat Pada",
+    "actions": "Aksi",
+    "noResults": "Tidak ada fakultas ditemukan"
+  }
+}

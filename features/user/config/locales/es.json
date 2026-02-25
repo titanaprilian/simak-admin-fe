@@ -1,7 +1,7 @@
 {
   "label": "usuario",
   "pageTitle": "Gestión de Usuarios",
-  "description": "Administra las cuentas de usuario y sus permisos",
+  "description": "Administra las cuentas de usuario y sus derechos de acceso",
   "filterDescription": "Buscar y filtrar usuarios",
   "searchPlaceholder": "Buscar usuarios...",
   "button": {
@@ -28,8 +28,9 @@
   },
   "fields": {
     "name": "Nombre",
+    "nik": "NIK",
     "email": "Correo electrónico",
-    "role": "Rol",
+    "role": "Cargo",
     "status": "Estado"
   },
   "pagination": {
@@ -40,6 +41,10 @@
     "name": {
       "label": "Nombre Completo",
       "placeholder": "Ingresa el nombre completo"
+    },
+    "nik": {
+      "label": "NIK",
+      "placeholder": "Ingresa el NIK"
     },
     "email": {
       "label": "Correo Electrónico",
@@ -52,8 +57,8 @@
       "hintEdit": "Deja en blanco si no deseas cambiar la contraseña"
     },
     "role": {
-      "label": "Rol",
-      "placeholder": "Seleccionar rol"
+      "label": "Cargo",
+      "placeholder": "Seleccionar cargo"
     },
     "status": {
       "label": "Estado",
@@ -66,8 +71,9 @@
   "table": {
     "no": "No",
     "name": "Nombre",
+    "nik": "NIK",
     "email": "Correo Electrónico",
-    "role": "Rol",
+    "role": "Cargo",
     "status": "Estado",
     "createdAt": "Fecha de Creación",
     "actions": "Acciones",

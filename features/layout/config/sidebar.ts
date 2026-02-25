@@ -1,4 +1,11 @@
-import { LucideIcon, LayoutDashboard, Users, Shield } from "lucide-react";
+import {
+  LucideIcon,
+  LayoutDashboard,
+  Users,
+  Shield,
+  Building2,
+  BookOpen,
+} from "lucide-react";
 
 /**
  * Sidebar navigation item configuration.
@@ -41,16 +48,17 @@ export interface SidebarNavItem {
  */
 export interface SidebarFooter {
   nameKey: string;
+  subtitleKey?: string;
   versionKey?: string;
 }
 
 /**
  * Sidebar configuration.
- * 
+ *
  * Feature names for permission checking:
  * - user_management: "user_management"
  * - rbac_management: "RBAC_management"
- * 
+ *
  * Note: Dashboard is always visible to all users (no feature property)
  */
 export const sidebarConfig: SidebarNavItem[] = [
@@ -75,6 +83,18 @@ export const sidebarConfig: SidebarNavItem[] = [
         href: "/management/roles",
         feature: "RBAC_management",
       },
+      {
+        labelKey: "navigation.faculties",
+        icon: Building2,
+        href: "/management/faculties",
+        feature: "faculty_management",
+      },
+      {
+        labelKey: "navigation.studyPrograms",
+        icon: BookOpen,
+        href: "/management/study-programs",
+        feature: "studyProgram_management",
+      },
     ],
   },
 ];
@@ -85,5 +105,6 @@ export const sidebarConfig: SidebarNavItem[] = [
  */
 export const sidebarFooterConfig: SidebarFooter = {
   nameKey: "navigation.systemName",
+  subtitleKey: "navigation.systemSubtitle",
   versionKey: "navigation.systemVersion",
 };

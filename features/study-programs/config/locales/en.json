@@ -1,0 +1,74 @@
+{
+  "label": "study program",
+  "pageTitle": "Study Program Management",
+  "description": "Manage study programs and their information",
+  "filterDescription": "Search and filter study programs",
+  "searchPlaceholder": "Search study programs...",
+  "button": {
+    "view": "View",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "add": {
+    "title": "Add New Study Program",
+    "description": "Fill in the information below to create a new study program."
+  },
+  "edit": {
+    "title": "Edit Study Program",
+    "description": "Update the study program information below."
+  },
+  "view": {
+    "title": "Study Program Details",
+    "description": "View the study program's information."
+  },
+  "delete": {
+    "title": "Delete Study Program",
+    "description": "Are you sure you want to delete this study program? This action cannot be undone.",
+    "confirmButton": "Delete Study Program"
+  },
+  "fields": {
+    "code": "Study Program Code",
+    "name": "Name",
+    "faculty": "Faculty",
+    "description": "Description"
+  },
+  "filters": {
+    "allFaculties": "All Faculties",
+    "facultyPlaceholder": "Filter by faculty"
+  },
+  "pagination": {
+    "showing": "Showing {start} to {end} of {total} entries",
+    "rows": "Rows"
+  },
+  "form": {
+    "faculty": {
+      "label": "Faculty",
+      "placeholder": "Select faculty"
+    },
+    "code": {
+      "label": "Study Program Code",
+      "placeholder": "Enter study program code",
+      "hint": "Final code will be combined with faculty code: {code}"
+    },
+    "name": {
+      "label": "Study Program Name",
+      "placeholder": "Enter study program name"
+    },
+    "description": {
+      "label": "Description",
+      "placeholder": "Enter description (optional)"
+    },
+    "resetButton": "Reset",
+    "saveButton": "Save Changes",
+    "savingText": "Saving..."
+  },
+  "table": {
+    "no": "No",
+    "code": "Study Program Code",
+    "name": "Name",
+    "faculty": "Faculty",
+    "createdAt": "Created At",
+    "actions": "Actions",
+    "noResults": "No study program found"
+  }
+}

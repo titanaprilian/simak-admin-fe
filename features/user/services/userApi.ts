@@ -44,7 +44,7 @@ export async function createUser(
   data: UserFormData,
 ): Promise<{ user: User; message: string }> {
   const { data: result } = await ApiAxios.post<ApiUserResponse>("/users", {
-    name: data.name,
+    loginId: data.loginId,
     email: data.email,
     password: data.password,
     roleId: data.roleId,
@@ -62,7 +62,7 @@ export async function updateUser(
   data: UserFormData,
 ): Promise<{ user: User; message: string }> {
   const payload: Record<string, unknown> = {
-    name: data.name,
+    loginId: data.loginId,
     email: data.email,
     roleId: data.roleId,
     isActive: data.status === "active",

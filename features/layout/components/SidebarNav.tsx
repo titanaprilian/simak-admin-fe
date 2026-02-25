@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -12,6 +13,7 @@ import {
 } from "@features/layout/config/sidebar";
 import { useTranslations } from "@/lib/i18n/useTranslation";
 import { usePermissions } from "@/features/rbac/context/PermissionsProvider";
+import { useAuth } from "@/features/auth/context/AuthProvider";
 
 /**
  * Collapsible nav item with smooth animation.
@@ -29,12 +31,28 @@ const NavItem = ({
   const t = useTranslations();
   const pathname = usePathname();
   const { canRead, isLoading: isLoadingPermissions } = usePermissions();
-  const [isExpanded, setIsExpanded] = React.useState(false);
-
-  const isActive = item.href ? pathname === item.href : false;
-  const hasActiveChild = item.children?.some(
-    (child) => child.href === pathname,
+  const isPathActive = React.useCallback(
+    (href?: string) => {
+      if (!href) return false;
+      return pathname === href || pathname.startsWith(`${href}/`);
+    },
+    [pathname],
   );
+
+  const hasActiveDescendant = React.useMemo(() => {
+    const hasActiveInChildren = (children?: SidebarNavItem[]): boolean => {
+      if (!children) return false;
+      return children.some(
+        (child) => isPathActive(child.href) || hasActiveInChildren(child.children),
+      );
+    };
+
+    return hasActiveInChildren(item.children);
+  }, [item.children, isPathActive]);
+
+  const [isExpanded, setIsExpanded] = React.useState(hasActiveDescendant);
+  const isActive = isPathActive(item.href);
+  const hasActiveChild = hasActiveDescendant;
 
   const Icon = item.icon;
 
@@ -48,6 +66,12 @@ const NavItem = ({
       return canRead(child.feature);
     });
   }, [item.children, canRead]);
+
+  React.useEffect(() => {
+    if (hasActiveDescendant) {
+      setIsExpanded(true);
+    }
+  }, [hasActiveDescendant]);
 
   // Don't render if this item requires a permission the user doesn't have
   if (item.feature && !isLoadingPermissions) {
@@ -172,10 +196,22 @@ export function SidebarNav({
         )}
       >
         {/* Logo / Brand */}
-        <div className="flex h-16 items-center border-b border-white/10 px-6">
-          <h1 className="text-xl font-bold">
-            {t(sidebarFooterConfig.nameKey)}
-          </h1>
+        <div className="flex h-20 items-center border-b border-white/10 px-4">
+          <div className="flex-shrink-0 p-1 bg-white rounded-lg">
+            <Image
+              src="/unmuh.png"
+              alt="Logo"
+              width={32}
+              height={32}
+              className="object-contain"
+            />
+          </div>
+          <div className="ml-3 flex flex-col overflow-hidden">
+            <span className="text-sm font-bold leading-tight truncate">
+              {t(sidebarFooterConfig.nameKey)}
+            </span>
+            <SidebarUserRole />
+          </div>
         </div>
 
         {/* Navigation Items */}
@@ -190,17 +226,29 @@ export function SidebarNav({
         </nav>
 
         {/* System Info Footer */}
-        <div className="border-t border-white/10 px-6 py-4 pb-8 md:pb-4">
-          <p className="text-sm font-medium text-white/80">
-            {t(sidebarFooterConfig.nameKey)}
+        <div className="border-t border-white/10 px-6 py-4 pb-8 md:pb-4 text-center">
+          <p className="text-xs font-medium text-white/80">
+            {t(sidebarFooterConfig.nameKey)}{" "}
+            {sidebarFooterConfig.versionKey &&
+              t(sidebarFooterConfig.versionKey)}
           </p>
-          {sidebarFooterConfig.versionKey && (
-            <p className="text-xs text-white/50">
-              {t(sidebarFooterConfig.versionKey)}
+          {sidebarFooterConfig.subtitleKey && (
+            <p className="text-xs text-white/50 mt-1">
+              {t(sidebarFooterConfig.subtitleKey)}
             </p>
           )}
         </div>
       </aside>
     </>
   );
+}
+
+function SidebarUserRole() {
+  const { user } = useAuth();
+
+  const displayRole = user?.roleName?.toLowerCase() === "superadmin" 
+    ? "superAdmin" 
+    : user?.roleName || "-";
+
+  return <span className="text-xs text-white/60">{displayRole}</span>;
 }

@@ -1,0 +1,74 @@
+{
+  "label": "programa de estudio",
+  "pageTitle": "Gestión de Programas de Estudio",
+  "description": "Administra los programas de estudio y su información",
+  "filterDescription": "Buscar y filtrar programas de estudio",
+  "searchPlaceholder": "Buscar programas de estudio...",
+  "button": {
+    "view": "Ver",
+    "edit": "Editar",
+    "delete": "Eliminar"
+  },
+  "add": {
+    "title": "Agregar Nuevo Programa de Estudio",
+    "description": "Completa la información a continuación para crear un nuevo programa de estudio."
+  },
+  "edit": {
+    "title": "Editar Programa de Estudio",
+    "description": "Actualiza la información del programa de estudio a continuación."
+  },
+  "view": {
+    "title": "Detalles del Programa de Estudio",
+    "description": "Ver la información del programa de estudio."
+  },
+  "delete": {
+    "title": "Eliminar Programa de Estudio",
+    "description": "¿Estás seguro de que deseas eliminar este programa de estudio? Esta acción no se puede deshacer.",
+    "confirmButton": "Eliminar Programa de Estudio"
+  },
+  "fields": {
+    "code": "Código del Programa",
+    "name": "Nombre",
+    "faculty": "Facultad",
+    "description": "Descripción"
+  },
+  "filters": {
+    "allFaculties": "Todas las Facultades",
+    "facultyPlaceholder": "Filtrar por facultad"
+  },
+  "pagination": {
+    "showing": "Mostrando {start} a {end} de {total} entradas",
+    "rows": "Filas"
+  },
+  "form": {
+    "faculty": {
+      "label": "Facultad",
+      "placeholder": "Seleccionar facultad"
+    },
+    "code": {
+      "label": "Código del Programa",
+      "placeholder": "Ingresa el código del programa",
+      "hint": "El código final se combinará con el código de facultad: {code}"
+    },
+    "name": {
+      "label": "Nombre del Programa",
+      "placeholder": "Ingresa el nombre del programa"
+    },
+    "description": {
+      "label": "Descripción",
+      "placeholder": "Ingresa la descripción (opcional)"
+    },
+    "resetButton": "Restablecer",
+    "saveButton": "Guardar Cambios",
+    "savingText": "Guardando..."
+  },
+  "table": {
+    "no": "No",
+    "code": "Código del Programa",
+    "name": "Nombre",
+    "faculty": "Facultad",
+    "createdAt": "Fecha de Creación",
+    "actions": "Acciones",
+    "noResults": "No se encontraron programas de estudio"
+  }
+}

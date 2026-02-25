@@ -36,7 +36,7 @@ export function UserForm({
   isLoadingRoles,
 }: UserFormProps) {
   const t = useTranslations();
-  const isEditMode = !!defaultValues?.email;
+  const isEditMode = !!defaultValues;
   const [showPassword, setShowPassword] = useState(false);
   const formConfig = userManagementConfig.form;
   const isSubmittingRef = useRef(false);
@@ -44,7 +44,7 @@ export function UserForm({
   const form = useForm<UserFormData>({
     resolver: zodResolver(userFormSchema),
     defaultValues: defaultValues || {
-      name: "",
+      loginId: "",
       email: "",
       password: "",
       roleId: "",
@@ -72,19 +72,20 @@ export function UserForm({
       className="-mx-6 space-y-5 px-6"
     >
       <div className="space-y-2">
-        <Label htmlFor="name" className="text-sm font-medium">
-          {t(formConfig.name.labelKey)}
+        <Label htmlFor="loginId" className="text-sm font-medium">
+          {t(formConfig.nik.labelKey)}
         </Label>
         <Input
-          id="name"
-          placeholder={t(formConfig.name.placeholderKey)}
+          id="loginId"
+          type="text"
+          placeholder={t(formConfig.nik.placeholderKey)}
           className="h-10"
-          {...form.register("name")}
+          {...form.register("loginId")}
           disabled={isLoading}
         />
-        {form.formState.errors.name && (
+        {form.formState.errors.loginId && (
           <p className="text-sm text-destructive">
-            {form.formState.errors.name.message}
+            {form.formState.errors.loginId.message}
           </p>
         )}
       </div>
@@ -150,7 +151,7 @@ export function UserForm({
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="role" className="text-sm font-medium">
             {t(formConfig.role.labelKey)}

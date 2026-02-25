@@ -3,6 +3,7 @@
  */
 import {
   Mail,
+  IdCard,
   User,
   Shield,
   Activity,
@@ -23,6 +24,11 @@ export const userManagementConfig = {
       labelKey: "user.fields.name",
       value: "name",
       icon: User,
+    },
+    {
+      labelKey: "user.fields.nik",
+      value: "nik",
+      icon: IdCard,
     },
     {
       labelKey: "user.fields.email",
@@ -72,6 +78,10 @@ export const userManagementConfig = {
       labelKey: "user.form.name.label",
       placeholderKey: "user.form.name.placeholder",
     },
+    nik: {
+      labelKey: "user.form.nik.label",
+      placeholderKey: "user.form.nik.placeholder",
+    },
     email: {
       labelKey: "user.form.email.label",
       placeholderKey: "user.form.email.placeholder",
@@ -97,6 +107,7 @@ export const userManagementConfig = {
   table: {
     no: "user.table.no",
     name: "user.table.name",
+    nik: "user.table.nik",
     email: "user.table.email",
     role: "user.table.role",
     status: "user.table.status",

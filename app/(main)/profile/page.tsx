@@ -7,9 +7,24 @@ import { useTranslations } from "@/lib/i18n/useTranslation";
 import { profileConfig } from "@/features/auth/config/profile";
 import { User, Mail, Shield } from "lucide-react";
 
+function getDisplayName(name?: string, roleName?: string): string {
+  if (name) return name;
+  if (roleName?.toLowerCase() === "superadmin") return "superAdmin";
+  return "User";
+}
+
+function getDisplayInitial(name?: string, roleName?: string): string {
+  if (name) return name.charAt(0).toUpperCase();
+  if (roleName?.toLowerCase() === "superadmin") return "S";
+  return "U";
+}
+
 export default function ProfilePage() {
   const { user } = useAuth();
   const t = useTranslations();
+
+  const displayName = getDisplayName(user?.name, user?.roleName);
+  const displayInitial = getDisplayInitial(user?.name, user?.roleName);
 
   return (
     <div className="mx-auto max-w-2xl space-y-4 p-4">
@@ -21,11 +36,11 @@ export default function ProfilePage() {
         <CardHeader className="flex flex-row items-center gap-3 pb-2">
           <Avatar className="h-14 w-14 border-2 border-background shadow-sm">
             <AvatarFallback className="bg-branding-dark text-xl text-white">
-              {user?.name?.charAt(0).toUpperCase() || "U"}
+              {displayInitial}
             </AvatarFallback>
           </Avatar>
           <div>
-            <CardTitle className="text-lg">{user?.name || "User"}</CardTitle>
+            <CardTitle className="text-lg">{displayName}</CardTitle>
             <p className="text-xs text-muted-foreground">{user?.email}</p>
           </div>
         </CardHeader>
@@ -48,7 +63,7 @@ export default function ProfilePage() {
             </div>
             <div className="flex-1">
               <label className="text-xs font-medium text-muted-foreground">
-                {t(profileConfig.fields.email)}
+                {t(profileConfig.fields.nik)}
               </label>
               <p className="text-sm font-medium">{user?.email || "-"}</p>
             </div>

@@ -1,11 +1,16 @@
 {
-  "dashboard": "Dashboard",
-  "management": "Management",
-  "users": "Users",
-  "roles": "Roles & Permissions",
-  "settings": "Settings",
-  "systemName": "RBAC Admin",
-  "systemVersion": "v1.0",
-  "profile": "Profile",
-  "logout": "Logout"
+  "navigation": {
+    "dashboard": "Dashboard",
+    "management": "Management",
+    "users": "Users",
+    "roles": "Roles & Access Rights",
+    "faculties": "Faculties",
+    "studyPrograms": "Study Programs",
+    "settings": "Settings",
+    "profile": "Profile",
+    "logout": "Logout",
+    "systemName": "SIMAK UMPO",
+    "systemSubtitle": "Universitas Muhammadiyah Ponorogo",
+    "systemVersion": "v1.0"
+  }
 }

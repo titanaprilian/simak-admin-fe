@@ -33,6 +33,13 @@ import navigationEn from "@/features/layout/config/locales/en.json";
 import navigationEs from "@/features/layout/config/locales/es.json";
 import navigationId from "@/features/layout/config/locales/id.json";
 
+import facultyEn from "@/features/faculties/config/locales/en.json";
+import facultyEs from "@/features/faculties/config/locales/es.json";
+import facultyId from "@/features/faculties/config/locales/id.json";
+import studyProgramEn from "@/features/study-programs/config/locales/en.json";
+import studyProgramEs from "@/features/study-programs/config/locales/es.json";
+import studyProgramId from "@/features/study-programs/config/locales/id.json";
+
 const messages = {
   en: {
     common: commonEn.common,
@@ -40,7 +47,9 @@ const messages = {
     role: roleEn,
     auth: authEn,
     dashboard: dashboardEn,
-    navigation: navigationEn,
+    navigation: navigationEn.navigation,
+    faculty: facultyEn,
+    studyProgram: studyProgramEn,
   },
   es: {
     common: commonEs.common,
@@ -48,7 +57,9 @@ const messages = {
     role: roleEs,
     auth: authEs,
     dashboard: dashboardEs,
-    navigation: navigationEs,
+    navigation: navigationEs.navigation,
+    faculty: facultyEs,
+    studyProgram: studyProgramEs,
   },
   id: {
     common: commonId.common,
@@ -56,7 +67,9 @@ const messages = {
     role: roleId,
     auth: authId,
     dashboard: dashboardId,
-    navigation: navigationId,
+    navigation: navigationId.navigation,
+    faculty: facultyId,
+    studyProgram: studyProgramId,
   },
 };
 

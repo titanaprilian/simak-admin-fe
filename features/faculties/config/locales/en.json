@@ -1,0 +1,63 @@
+{
+  "label": "faculty",
+  "pageTitle": "Faculty Management",
+  "description": "Manage faculty and their information",
+  "filterDescription": "Search and filter faculty",
+  "searchPlaceholder": "Search faculty...",
+  "button": {
+    "view": "View",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "add": {
+    "title": "Add New Faculty",
+    "description": "Fill in the information below to create a new faculty."
+  },
+  "edit": {
+    "title": "Edit Faculty",
+    "description": "Update the faculty information below."
+  },
+  "view": {
+    "title": "Faculty Details",
+    "description": "View the faculty's information."
+  },
+  "delete": {
+    "title": "Delete Faculty",
+    "description": "Are you sure you want to delete this faculty? This action cannot be undone.",
+    "confirmButton": "Delete Faculty"
+  },
+  "fields": {
+    "code": "Faculty Code",
+    "name": "Name",
+    "description": "Description"
+  },
+  "pagination": {
+    "showing": "Showing {start} to {end} of {total} entries",
+    "rows": "Rows"
+  },
+  "form": {
+    "code": {
+      "label": "Faculty Code",
+      "placeholder": "Enter faculty code"
+    },
+    "name": {
+      "label": "Faculty Name",
+      "placeholder": "Enter faculty name"
+    },
+    "description": {
+      "label": "Description",
+      "placeholder": "Enter description (optional)"
+    },
+    "resetButton": "Reset",
+    "saveButton": "Save Changes",
+    "savingText": "Saving..."
+  },
+  "table": {
+    "no": "No",
+    "code": "Faculty Code",
+    "name": "Name",
+    "createdAt": "Created At",
+    "actions": "Actions",
+    "noResults": "No faculty found"
+  }
+}

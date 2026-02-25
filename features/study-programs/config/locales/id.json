@@ -1,0 +1,74 @@
+{
+  "label": "program studi",
+  "pageTitle": "Kelola Program Studi",
+  "description": "Kelola program studi dan informasinya",
+  "filterDescription": "Cari dan filter program studi",
+  "searchPlaceholder": "Cari program studi...",
+  "button": {
+    "view": "Lihat",
+    "edit": "Edit",
+    "delete": "Hapus"
+  },
+  "add": {
+    "title": "Tambah Program Studi Baru",
+    "description": "Isi informasi di bawah untuk membuat program studi baru."
+  },
+  "edit": {
+    "title": "Edit Program Studi",
+    "description": "Perbarui informasi program studi di bawah."
+  },
+  "view": {
+    "title": "Detail Program Studi",
+    "description": "Lihat informasi program studi."
+  },
+  "delete": {
+    "title": "Hapus Program Studi",
+    "description": "Apakah Anda yakin ingin menghapus program studi ini? Tindakan ini tidak dapat dibatalkan.",
+    "confirmButton": "Hapus Program Studi"
+  },
+  "fields": {
+    "code": "Kode Program Studi",
+    "name": "Nama",
+    "faculty": "Fakultas",
+    "description": "Deskripsi"
+  },
+  "filters": {
+    "allFaculties": "Semua Fakultas",
+    "facultyPlaceholder": "Filter berdasarkan fakultas"
+  },
+  "pagination": {
+    "showing": "Menampilkan {start} hingga {end} dari {total} entri",
+    "rows": "Baris"
+  },
+  "form": {
+    "faculty": {
+      "label": "Fakultas",
+      "placeholder": "Pilih fakultas"
+    },
+    "code": {
+      "label": "Kode Program Studi",
+      "placeholder": "Masukkan kode program studi",
+      "hint": "Kode akhir akan digabung dengan kode fakultas: {code}"
+    },
+    "name": {
+      "label": "Nama Program Studi",
+      "placeholder": "Masukkan nama program studi"
+    },
+    "description": {
+      "label": "Deskripsi",
+      "placeholder": "Masukkan deskripsi (opsional)"
+    },
+    "resetButton": "Reset",
+    "saveButton": "Simpan Perubahan",
+    "savingText": "Menyimpan..."
+  },
+  "table": {
+    "no": "No",
+    "code": "Kode Program Studi",
+    "name": "Nama",
+    "faculty": "Fakultas",
+    "createdAt": "Dibuat Pada",
+    "actions": "Aksi",
+    "noResults": "Tidak ada program studi ditemukan"
+  }
+}

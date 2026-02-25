@@ -32,6 +32,9 @@ export function UserView({ user, roles, isLoading }: UserViewProps) {
       case "name":
         value = user.name;
         break;
+      case "nik":
+        value = user.loginId || "-";
+        break;
       case "email":
         value = user.email;
         break;
@@ -60,7 +63,7 @@ export function UserView({ user, roles, isLoading }: UserViewProps) {
         </div>
         <div className="text-center">
           <h3 className="text-base font-semibold">{user.name}</h3>
-          <p className="text-xs text-muted-foreground">{user.email}</p>
+          <p className="text-xs text-muted-foreground">{user.loginId || "-"}</p>
         </div>
       </div>
 

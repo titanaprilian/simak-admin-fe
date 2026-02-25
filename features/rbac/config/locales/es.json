@@ -1,35 +1,35 @@
 {
-  "label": "rol",
-  "pageTitle": "Roles y Permisos",
-  "description": "Administra los roles y sus permisos de acceso",
-  "filterDescription": "Buscar y filtrar roles",
-  "searchPlaceholder": "Buscar roles...",
+  "label": "cargo",
+  "pageTitle": "Cargos y Derechos de Acceso",
+  "description": "Administra los cargos y sus derechos de acceso",
+  "filterDescription": "Buscar y filtrar cargos",
+  "searchPlaceholder": "Buscar cargos...",
   "button": {
     "view": "Ver",
     "edit": "Editar",
     "delete": "Eliminar"
   },
   "add": {
-    "title": "Agregar Nuevo Rol",
-    "description": "Completa la información a continuación para crear un nuevo rol."
+    "title": "Agregar Nuevo Cargo",
+    "description": "Completa la información a continuación para crear un nuevo cargo."
   },
   "edit": {
-    "title": "Editar Rol",
-    "description": "Actualiza la información del rol a continuación."
+    "title": "Editar Cargo",
+    "description": "Actualiza la información del cargo a continuación."
   },
   "view": {
-    "title": "Detalles del Rol",
-    "description": "Ver la información y permisos del rol."
+    "title": "Detalles del Cargo",
+    "description": "Ver la información y derechos de acceso del cargo."
   },
   "delete": {
-    "title": "Eliminar Rol",
-    "description": "¿Estás seguro de que deseas eliminar este rol? Esta acción no se puede deshacer.",
-    "confirmButton": "Eliminar Rol"
+    "title": "Eliminar Cargo",
+    "description": "¿Estás seguro de que deseas eliminar este cargo? Esta acción no se puede deshacer.",
+    "confirmButton": "Eliminar Cargo"
   },
   "fields": {
     "name": "Nombre",
     "description": "Descripción",
-    "permissions": "Permisos",
+    "permissions": "Derechos de Acceso",
     "createdAt": "Fecha de Creación"
   },
   "pagination": {
@@ -38,18 +38,18 @@
   },
   "form": {
     "name": {
-      "label": "Nombre del Rol",
-      "placeholder": "Ingresa el nombre del rol"
+      "label": "Nombre del Cargo",
+      "placeholder": "Ingresa el nombre del cargo"
     },
     "description": {
       "label": "Descripción",
-      "placeholder": "Ingresa la descripción del rol"
+      "placeholder": "Ingresa la descripción del cargo"
     },
     "permissions": {
-      "label": "Permisos",
-      "placeholder": "Seleccionar permisos",
-      "selected": "{count} función seleccionada",
-      "selectedPlural": "{count} funciones seleccionadas",
+      "label": "Derechos de Acceso",
+      "placeholder": "Seleccionar derechos de acceso",
+      "selected": "{count} módulo seleccionado",
+      "selectedPlural": "{count} módulos seleccionados",
       "done": "Listo"
     },
     "resetButton": "Restablecer",
@@ -60,10 +60,10 @@
     "no": "No",
     "name": "Nombre",
     "description": "Descripción",
-    "permissions": "Permisos",
+    "permissions": "Derechos de Acceso",
     "createdAt": "Fecha de Creación",
-      "actions": "Acciones",
-      "noResults": "No se encontraron roles"
+    "actions": "Acciones",
+    "noResults": "No se encontraron cargos"
   },
   "permission": {
     "create": "Crear",

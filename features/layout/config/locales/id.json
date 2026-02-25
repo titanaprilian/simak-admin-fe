@@ -1,11 +1,16 @@
 {
-  "dashboard": "Dashboard",
-  "management": "Manajemen",
-  "users": "Pengguna",
-  "roles": "Peran & Izin",
-  "settings": "Pengaturan",
-  "systemName": "RBAC Admin",
-  "systemVersion": "v1.0",
-  "profile": "Profil",
-  "logout": "Keluar"
+  "navigation": {
+    "dashboard": "Dashboard",
+    "management": "Manajemen",
+    "users": "Pengguna",
+    "roles": "Role & Hak Akses",
+    "faculties": "Fakultas",
+    "studyPrograms": "Program Studi",
+    "settings": "Pengaturan",
+    "profile": "Profil",
+    "logout": "Keluar",
+    "systemName": "SIMAK UMPO",
+    "systemSubtitle": "Universitas Muhammadiyah Ponorogo",
+    "systemVersion": "v1.0"
+  }
 }

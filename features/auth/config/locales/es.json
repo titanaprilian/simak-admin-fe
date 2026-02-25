@@ -3,17 +3,19 @@
   "profile": {
     "pageTitle": "Mi Perfil",
     "name": "Nombre",
-    "email": "Correo Electrónico",
-    "role": "Rol"
+    "nik": "NIK",
+    "role": "Cargo"
   },
-  "systemName": "Next Auth Starter",
-  "systemDescription": "Autenticación segura con control de acceso basado en roles para tu aplicación.",
+  "systemName": "Sistema de Información Académica",
+  "systemSubtitle": "Universidad Muhammadiyah Ponorogo",
+  "systemDescription": "Portal integrado para administradores y docentes para gestionar currículo, datos de estudiantes e informes académicos de forma segura.",
+  "systemStatus": "Sistema activo, actualizado diariamente.",
   "form": {
     "welcomeTitle": "Bienvenido",
-    "welcomeDescription": "Ingresa tu correo electrónico a continuación para iniciar sesión en tu cuenta.",
-    "email": {
-      "label": "Correo Electrónico",
-      "placeholder": "m@ejemplo.com"
+    "welcomeDescription": "Ingresa tu NIK a continuación para iniciar sesión en tu cuenta.",
+    "nik": {
+      "label": "NIK",
+      "placeholder": "Ingresa tu NIK"
     },
     "password": {
       "label": "Contraseña",

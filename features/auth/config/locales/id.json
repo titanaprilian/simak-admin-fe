@@ -3,17 +3,19 @@
   "profile": {
     "pageTitle": "Profil Saya",
     "name": "Nama",
-    "email": "Email",
+    "nik": "Nik",
     "role": "Peran"
   },
-  "systemName": "Next Auth Starter",
-  "systemDescription": "Autentikasi aman dengan kontrol akses berbasis peran untuk aplikasi Anda.",
+  "systemName": "Sistem Informasi Akademik",
+  "systemSubtitle": "Universitas Muhammadiyah Ponorogo",
+  "systemDescription": "Portal terintegrasi bagi admin dan dosen untuk mengelola kurikulum, data mahasiswa, dan pelaporan akademik dengan aman.",
+  "systemStatus": "Sistem aktif, diperbarui setiap hari.",
   "form": {
     "welcomeTitle": "Selamat Datang",
-    "welcomeDescription": "Masukkan email Anda di bawah untuk masuk ke akun Anda.",
-    "email": {
-      "label": "Email",
-      "placeholder": "m@contoh.com"
+    "welcomeDescription": "Masukkan NIK Anda untuk masuk ke akun Anda.",
+    "nik": {
+      "label": "NIK",
+      "placeholder": "Masukkan NIK Anda"
     },
     "password": {
       "label": "Kata Sandi",
@@ -23,7 +25,7 @@
     },
     "submit": {
       "login": "Masuk",
-      "loggingIn": "Masuk..."
+      "loggingIn": "Sedang masuk..."
     }
   },
   "messages": {

@@ -4,6 +4,7 @@ export type { ApiErrorResponse };
 
 export interface ApiUser {
   id: string;
+  loginId?: string;
   email: string;
   name: string;
   isActive: boolean;

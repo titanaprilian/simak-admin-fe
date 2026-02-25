@@ -50,3 +50,10 @@ export function useUserPermissions() {
 export function useRBACPermissions() {
   return useFeaturePermissions("RBAC_management");
 }
+
+/**
+ * Hook specifically for faculty management permissions
+ */
+export function useFacultyPermissions() {
+  return useFeaturePermissions("faculty_management");
+}

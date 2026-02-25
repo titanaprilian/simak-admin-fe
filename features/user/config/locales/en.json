@@ -1,7 +1,7 @@
 {
   "label": "user",
   "pageTitle": "User Management",
-  "description": "Manage user accounts and their permissions",
+  "description": "Manage user accounts and their access rights",
   "filterDescription": "Search and filter users",
   "searchPlaceholder": "Search users...",
   "button": {
@@ -28,8 +28,9 @@
   },
   "fields": {
     "name": "Name",
+    "nik": "NIK",
     "email": "Email",
-    "role": "Role",
+    "role": "Position",
     "status": "Status"
   },
   "pagination": {
@@ -40,6 +41,10 @@
     "name": {
       "label": "Full Name",
       "placeholder": "Enter full name"
+    },
+    "nik": {
+      "label": "NIK",
+      "placeholder": "Enter NIK"
     },
     "email": {
       "label": "Email Address",
@@ -52,8 +57,8 @@
       "hintEdit": "Leave blank if you don't want to change the password"
     },
     "role": {
-      "label": "Role",
-      "placeholder": "Select role"
+      "label": "Position",
+      "placeholder": "Select position"
     },
     "status": {
       "label": "Status",
@@ -66,8 +71,9 @@
   "table": {
     "no": "No",
     "name": "Name",
+    "nik": "NIK",
     "email": "Email",
-    "role": "Role",
+    "role": "Position",
     "status": "Status",
     "createdAt": "Created At",
     "actions": "Actions",

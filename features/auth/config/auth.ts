@@ -3,14 +3,16 @@ import { User } from "lucide-react";
 export const authConfig = {
   pageTitleKey: "auth.pageTitle",
   systemNameKey: "auth.systemName",
+  systemSubtitleKey: "auth.systemSubtitle",
   systemDescriptionKey: "auth.systemDescription",
+  systemStatusKey: "auth.systemStatus",
   avatarIcon: User,
   form: {
     welcomeTitleKey: "auth.form.welcomeTitle",
     welcomeDescriptionKey: "auth.form.welcomeDescription",
-    email: {
-      labelKey: "auth.form.email.label",
-      placeholderKey: "auth.form.email.placeholder",
+    nik: {
+      labelKey: "auth.form.nik.label",
+      placeholderKey: "auth.form.nik.placeholder",
     },
     password: {
       labelKey: "auth.form.password.label",

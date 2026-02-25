@@ -48,7 +48,7 @@ export function UserDialog({
 
   const defaultValues: UserFormData | undefined = userData
     ? {
-        name: userData.name,
+        loginId: userData.loginId || "",
         email: userData.email,
         roleId: userData.roleId as UserFormData["roleId"],
         status: userData.isActive ? "active" : "inactive",
@@ -57,7 +57,7 @@ export function UserDialog({
     ? undefined
     : selectedUser
     ? {
-        name: selectedUser.name,
+        loginId: selectedUser.loginId || "",
         email: selectedUser.email,
         roleId: selectedUser.roleId as UserFormData["roleId"],
         status: selectedUser.isActive ? "active" : "inactive",
@@ -66,7 +66,7 @@ export function UserDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-[500px]">
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-[500px]">
         <DialogHeader className="space-y-4">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-branding-dark">

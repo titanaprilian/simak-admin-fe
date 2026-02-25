@@ -1,0 +1,63 @@
+{
+  "label": "facultad",
+  "pageTitle": "Gestión de Facultades",
+  "description": "Administra las facultades y su información",
+  "filterDescription": "Buscar y filtrar facultades",
+  "searchPlaceholder": "Buscar facultades...",
+  "button": {
+    "view": "Ver",
+    "edit": "Editar",
+    "delete": "Eliminar"
+  },
+  "add": {
+    "title": "Agregar Nueva Facultad",
+    "description": "Completa la información a continuación para crear una nueva facultad."
+  },
+  "edit": {
+    "title": "Editar Facultad",
+    "description": "Actualiza la información de la facultad a continuación."
+  },
+  "view": {
+    "title": "Detalles de la Facultad",
+    "description": "Ver la información de la facultad."
+  },
+  "delete": {
+    "title": "Eliminar Facultad",
+    "description": "¿Estás seguro de que deseas eliminar esta facultad? Esta acción no se puede deshacer.",
+    "confirmButton": "Eliminar Facultad"
+  },
+  "fields": {
+    "code": "Código de Facultad",
+    "name": "Nombre",
+    "description": "Descripción"
+  },
+  "pagination": {
+    "showing": "Mostrando {start} a {end} de {total} entradas",
+    "rows": "Filas"
+  },
+  "form": {
+    "code": {
+      "label": "Código de Facultad",
+      "placeholder": "Ingresa el código de la facultad"
+    },
+    "name": {
+      "label": "Nombre de Facultad",
+      "placeholder": "Ingresa el nombre de la facultad"
+    },
+    "description": {
+      "label": "Descripción",
+      "placeholder": "Ingresa la descripción (opcional)"
+    },
+    "resetButton": "Restablecer",
+    "saveButton": "Guardar Cambios",
+    "savingText": "Guardando..."
+  },
+  "table": {
+    "no": "No",
+    "code": "Código de Facultad",
+    "name": "Nombre",
+    "createdAt": "Fecha de Creación",
+    "actions": "Acciones",
+    "noResults": "No se encontraron facultades"
+  }
+}
