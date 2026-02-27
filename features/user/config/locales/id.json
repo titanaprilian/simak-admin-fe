@@ -4,6 +4,11 @@
   "description": "Kelola akun pengguna dan hak akses mereka",
   "filterDescription": "Cari dan filter pengguna",
   "searchPlaceholder": "Cari pengguna...",
+  "tabs": {
+    "plain": "Admin",
+    "lecturer": "Dosen",
+    "student": "Mahasiswa"
+  },
   "button": {
     "view": "Lihat",
     "edit": "Edit",
@@ -66,7 +71,31 @@
     },
     "resetButton": "Reset",
     "saveButton": "Simpan Perubahan",
-    "savingText": "Menyimpan..."
+    "savingText": "Menyimpan...",
+    "accountType": {
+      "label": "Tipe Akun",
+      "placeholder": "Pilih tipe akun",
+      "admin": "Pengguna Admin",
+      "lecturer": "Pengguna Dosen"
+    },
+    "lecturerFullName": {
+      "label": "Nama Lengkap Dosen",
+      "placeholder": "Masukkan nama lengkap dosen"
+    },
+    "lecturerGender": {
+      "label": "Jenis Kelamin Dosen",
+      "placeholder": "Pilih jenis kelamin dosen",
+      "male": "Laki-laki",
+      "female": "Perempuan"
+    },
+    "lecturerNidn": {
+      "label": "NIDN Dosen",
+      "placeholder": "Masukkan NIDN dosen (opsional)"
+    },
+    "lecturerStudyProgram": {
+      "label": "Program Studi Dosen",
+      "placeholder": "Pilih program studi"
+    }
   },
   "table": {
     "no": "No",
@@ -78,5 +107,119 @@
     "createdAt": "Dibuat Pada",
     "actions": "Aksi",
     "noResults": "Tidak ada pengguna ditemukan"
+  },
+  "student": {
+    "pageTitle": "Manajemen Mahasiswa",
+    "description": "Kelola data mahasiswa",
+    "filterDescription": "Cari dan filter data mahasiswa",
+    "searchPlaceholder": "Cari mahasiswa...",
+    "add": {
+      "title": "Tambah Mahasiswa Baru",
+      "description": "Isi informasi di bawah untuk menambahkan mahasiswa baru."
+    },
+    "edit": {
+      "title": "Edit Mahasiswa",
+      "description": "Perbarui informasi mahasiswa di bawah."
+    },
+    "view": {
+      "title": "Detail Mahasiswa",
+      "description": "Lihat informasi mahasiswa."
+    },
+    "delete": {
+      "title": "Hapus Mahasiswa",
+      "description": "Apakah Anda yakin ingin menghapus mahasiswa ini? Tindakan ini tidak dapat dibatalkan.",
+      "confirmButton": "Hapus Mahasiswa"
+    },
+    "fields": {
+      "name": "Nama",
+      "email": "Email",
+      "phoneNumber": "Nomor Telepon",
+      "address": "Alamat",
+      "birthYear": "Tahun Lahir",
+      "cityBirth": "Kota Lahir",
+      "gender": "Jenis Kelamin",
+      "generation": "Angkatan",
+      "jenis": "Jenis",
+      "kelas": "Kelas",
+      "semester": "Semester",
+      "isActive": "Status"
+    },
+    "pagination": {
+      "showing": "Menampilkan {start} sampai {end} dari {total} data",
+      "rows": "Baris"
+    },
+    "form": {
+      "name": {
+        "label": "Nama Lengkap",
+        "placeholder": "Masukkan nama lengkap"
+      },
+      "email": {
+        "label": "Alamat Email",
+        "placeholder": "Masukkan alamat email"
+      },
+      "phoneNumber": {
+        "label": "Nomor Telepon",
+        "placeholder": "Masukkan nomor telepon"
+      },
+      "address": {
+        "label": "Alamat",
+        "placeholder": "Masukkan alamat"
+      },
+      "birthYear": {
+        "label": "Tahun Lahir",
+        "placeholder": "Masukkan tahun lahir"
+      },
+      "cityBirth": {
+        "label": "Kota Lahir",
+        "placeholder": "Masukkan kota lahir"
+      },
+      "gender": {
+        "label": "Jenis Kelamin",
+        "placeholder": "Pilih jenis kelamin",
+        "male": "Laki-laki",
+        "female": "Perempuan"
+      },
+      "generation": {
+        "label": "Angkatan",
+        "placeholder": "Masukkan angkatan"
+      },
+      "jenis": {
+        "label": "Jenis",
+        "placeholder": "Pilih jenis",
+        "reguler": "Reguler",
+        "reguler_transfer": "Reguler Transfer"
+      },
+      "kelas": {
+        "label": "Kelas",
+        "placeholder": "Masukkan kelas"
+      },
+      "semester": {
+        "label": "Semester",
+        "placeholder": "Pilih semester"
+      },
+      "isActive": {
+        "label": "Status Aktif",
+        "active": "Aktif",
+        "inactive": "Nonaktif"
+      },
+      "resetButton": "Reset",
+      "saveButton": "Simpan Perubahan",
+      "savingText": "Menyimpan..."
+    },
+    "table": {
+      "no": "No",
+      "name": "Nama",
+      "email": "Email",
+      "generation": "Angkatan",
+      "kelas": "Kelas",
+      "semester": "Semester",
+      "isActive": "Status",
+      "actions": "Aksi",
+      "noResults": "Data mahasiswa tidak ditemukan"
+    },
+    "filters": {
+      "allStatus": "Semua Status",
+      "statusPlaceholder": "Filter berdasarkan status"
+    }
   }
 }

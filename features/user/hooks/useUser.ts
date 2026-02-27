@@ -2,15 +2,21 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  createLecturerProfile,
   createUser,
+  createUserLecturer,
+  CreateUserLecturerPayload,
   deleteUser,
+  fetchLecturerProfileById,
   fetchRoles,
+  fetchStudyProgramOptions,
   fetchUsers,
   fetchUserById,
+  updateLecturerProfile,
   updateUser,
 } from "../services/userApi";
 import { UserFormData } from "../schema/userFormSchema";
-import { User, UserFilters, UsersResponse, ApiRolesResponse } from "../types";
+import { User, UserFilters, UsersResponse, ApiRolesResponse, StudyProgramOption, UserLecturerDetail } from "../types";
 
 /**
  * Query key factory for user-related queries.
@@ -33,6 +39,18 @@ export const roleKeys = {
   all: ["roles"] as const,
   lists: () => [...roleKeys.all, "list"] as const,
   list: () => [...roleKeys.lists()],
+};
+
+export const studyProgramKeys = {
+  all: ["study-program-options"] as const,
+  lists: () => [...studyProgramKeys.all, "list"] as const,
+  list: () => [...studyProgramKeys.lists()],
+};
+
+export const lecturerKeys = {
+  all: ["lecturer-profile"] as const,
+  details: () => [...lecturerKeys.all, "detail"] as const,
+  detail: (id: string) => [...lecturerKeys.details(), id] as const,
 };
 
 /**
@@ -143,6 +161,36 @@ export function useFetchRole() {
   });
 }
 
+export function useFetchStudyProgramOptions() {
+  return useQuery<StudyProgramOption[]>({
+    queryKey: studyProgramKeys.list(),
+    queryFn: fetchStudyProgramOptions,
+  });
+}
+
+export function useCreateLecturerProfile() {
+  return useMutation({
+    mutationFn: createLecturerProfile,
+  });
+}
+
+export function useUpdateLecturerProfile() {
+  return useMutation({
+    mutationFn: ({
+      id,
+      data,
+    }: {
+      id: string;
+      data: {
+        fullName: string;
+        gender: "MALE" | "FEMALE";
+        studyProgramId: string;
+        nidn?: string;
+      };
+    }) => updateLecturerProfile(id, data),
+  });
+}
+
 /**
  * Custom hook to fetch a user by ID.
  *
@@ -157,5 +205,29 @@ export function useFetchUserById(id: string | null) {
     queryKey: userKeys.detail(id || ""),
     queryFn: () => fetchUserById(id!),
     enabled: !!id,
+  });
+}
+
+export function useFetchLecturerProfileById(id: string | null, enabled = true) {
+  return useQuery<UserLecturerDetail>({
+    queryKey: lecturerKeys.detail(id || ""),
+    queryFn: () => fetchLecturerProfileById(id!),
+    enabled: !!id && enabled,
+    retry: false,
+  });
+}
+
+export function useCreateUserLecturer() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (
+      data: CreateUserLecturerPayload,
+    ): Promise<{ user: User; message: string }> => {
+      return createUserLecturer(data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: userKeys.all });
+    },
   });
 }

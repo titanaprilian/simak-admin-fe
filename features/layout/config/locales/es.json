@@ -6,11 +6,18 @@
     "roles": "Roles y Derechos de Acceso",
     "faculties": "Facultades",
     "studyPrograms": "Programas de Estudio",
+    "positions": "Puestos",
+    "lecturers": "Docentes",
     "settings": "Configuración",
     "profile": "Perfil",
     "logout": "Cerrar Sesión",
     "systemName": "SIMAK UMPO",
     "systemSubtitle": "Universidad Muhammadiyah Ponorogo",
     "systemVersion": "v1.0"
+  },
+  "theme": {
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema"
   }
 }

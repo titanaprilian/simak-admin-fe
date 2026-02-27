@@ -4,6 +4,11 @@
   "description": "Administra las cuentas de usuario y sus derechos de acceso",
   "filterDescription": "Buscar y filtrar usuarios",
   "searchPlaceholder": "Buscar usuarios...",
+  "tabs": {
+    "plain": "Usuario Normal",
+    "lecturer": "Profesor",
+    "student": "Estudiante"
+  },
   "button": {
     "view": "Ver",
     "edit": "Editar",
@@ -66,7 +71,31 @@
     },
     "resetButton": "Restablecer",
     "saveButton": "Guardar Cambios",
-    "savingText": "Guardando..."
+    "savingText": "Guardando...",
+    "accountType": {
+      "label": "Tipo de Cuenta",
+      "placeholder": "Seleccionar tipo de cuenta",
+      "admin": "Usuario Admin",
+      "lecturer": "Usuario Docente"
+    },
+    "lecturerFullName": {
+      "label": "Nombre Completo del Docente",
+      "placeholder": "Ingrese nombre completo del docente"
+    },
+    "lecturerGender": {
+      "label": "Género del Docente",
+      "placeholder": "Seleccionar género del docente",
+      "male": "Masculino",
+      "female": "Femenino"
+    },
+    "lecturerNidn": {
+      "label": "NIDN del Docente",
+      "placeholder": "Ingrese NIDN del docente (opcional)"
+    },
+    "lecturerStudyProgram": {
+      "label": "Programa de Estudio del Docente",
+      "placeholder": "Seleccionar programa de estudio"
+    }
   },
   "table": {
     "no": "No",
@@ -78,5 +107,119 @@
     "createdAt": "Fecha de Creación",
     "actions": "Acciones",
     "noResults": "No se encontraron usuarios"
+  },
+  "student": {
+    "pageTitle": "Gestión de Estudiantes",
+    "description": "Administrar datos de estudiantes",
+    "filterDescription": "Buscar y filtrar datos de estudiantes",
+    "searchPlaceholder": "Buscar estudiantes...",
+    "add": {
+      "title": "Agregar Nuevo Estudiante",
+      "description": "Completa la información a continuación para agregar un nuevo estudiante."
+    },
+    "edit": {
+      "title": "Editar Estudiante",
+      "description": "Actualiza la información del estudiante a continuación."
+    },
+    "view": {
+      "title": "Detalles del Estudiante",
+      "description": "Ver información del estudiante."
+    },
+    "delete": {
+      "title": "Eliminar Estudiante",
+      "description": "¿Estás seguro de que deseas eliminar este estudiante? Esta acción no se puede deshacer.",
+      "confirmButton": "Eliminar Estudiante"
+    },
+    "fields": {
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "phoneNumber": "Número de Teléfono",
+      "address": "Dirección",
+      "birthYear": "Año de Nacimiento",
+      "cityBirth": "Ciudad de Nacimiento",
+      "gender": "Género",
+      "generation": "Generación",
+      "jenis": "Tipo",
+      "kelas": "Clase",
+      "semester": "Semestre",
+      "isActive": "Estado"
+    },
+    "pagination": {
+      "showing": "Mostrando {start} a {end} de {total} datos",
+      "rows": "Filas"
+    },
+    "form": {
+      "name": {
+        "label": "Nombre Completo",
+        "placeholder": "Ingresa el nombre completo"
+      },
+      "email": {
+        "label": "Correo Electrónico",
+        "placeholder": "Ingresa el correo electrónico"
+      },
+      "phoneNumber": {
+        "label": "Número de Teléfono",
+        "placeholder": "Ingresa el número de teléfono"
+      },
+      "address": {
+        "label": "Dirección",
+        "placeholder": "Ingresa la dirección"
+      },
+      "birthYear": {
+        "label": "Año de Nacimiento",
+        "placeholder": "Ingresa el año de nacimiento"
+      },
+      "cityBirth": {
+        "label": "Ciudad de Nacimiento",
+        "placeholder": "Ingresa la ciudad de nacimiento"
+      },
+      "gender": {
+        "label": "Género",
+        "placeholder": "Seleccionar género",
+        "male": "Masculino",
+        "female": "Femenino"
+      },
+      "generation": {
+        "label": "Generación",
+        "placeholder": "Ingresa la generación"
+      },
+      "jenis": {
+        "label": "Tipo",
+        "placeholder": "Seleccionar tipo",
+        "reguler": "Regular",
+        "reguler_transfer": "Regular Transfer"
+      },
+      "kelas": {
+        "label": "Clase",
+        "placeholder": "Ingresa la clase"
+      },
+      "semester": {
+        "label": "Semestre",
+        "placeholder": "Seleccionar semestre"
+      },
+      "isActive": {
+        "label": "Estado Activo",
+        "active": "Activo",
+        "inactive": "Inactivo"
+      },
+      "resetButton": "Restablecer",
+      "saveButton": "Guardar Cambios",
+      "savingText": "Guardando..."
+    },
+    "table": {
+      "no": "No",
+      "name": "Nombre",
+      "email": "Correo Electrónico",
+      "generation": "Generación",
+      "kelas": "Clase",
+      "semester": "Semestre",
+      "isActive": "Estado",
+      "actions": "Acciones",
+      "noResults": "No se encontraron estudiantes"
+    },
+    "filters": {
+      "allStatus": "Todos los Estados",
+      "statusPlaceholder": "Filtrar por estado"
+    }
   }
 }

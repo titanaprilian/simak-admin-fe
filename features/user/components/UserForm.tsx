@@ -16,7 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Role } from "../types";
+import { Role, StudyProgramOption } from "../types";
 import { userManagementConfig } from "../config/userManagement";
 import { useTranslations } from "@/lib/i18n/useTranslation";
 
@@ -26,6 +26,8 @@ interface UserFormProps {
   isLoading?: boolean;
   roles?: Role[];
   isLoadingRoles?: boolean;
+  studyPrograms?: StudyProgramOption[];
+  isLoadingStudyPrograms?: boolean;
 }
 
 export function UserForm({
@@ -34,6 +36,8 @@ export function UserForm({
   isLoading,
   roles = [],
   isLoadingRoles,
+  studyPrograms = [],
+  isLoadingStudyPrograms,
 }: UserFormProps) {
   const t = useTranslations();
   const isEditMode = !!defaultValues;
@@ -43,12 +47,18 @@ export function UserForm({
 
   const form = useForm<UserFormData>({
     resolver: zodResolver(userFormSchema),
+    mode: "onTouched",
     defaultValues: defaultValues || {
+      accountType: "admin",
       loginId: "",
       email: "",
       password: "",
       roleId: "",
       status: "active",
+      lecturerFullName: "",
+      lecturerGender: "MALE",
+      lecturerStudyProgramId: "",
+      lecturerNidn: "",
     },
   });
 

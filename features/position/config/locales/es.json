@@ -1,0 +1,74 @@
+{
+  "label": "puesto",
+  "pageTitle": "Gestión de Puestos",
+  "description": "Administra los puestos y sus configuraciones",
+  "filterDescription": "Buscar y filtrar puestos",
+  "searchPlaceholder": "Buscar puestos...",
+  "tabs": {
+    "plain": "Usuario Normal",
+    "lecturer": "Profesor",
+    "student": "Estudiante"
+  },
+  "button": {
+    "view": "Ver",
+    "edit": "Editar",
+    "delete": "Eliminar"
+  },
+  "add": {
+    "title": "Agregar Nuevo Puesto",
+    "description": "Completa la información a continuación para crear un nuevo puesto."
+  },
+  "edit": {
+    "title": "Editar Puesto",
+    "description": "Actualiza la información del puesto a continuación."
+  },
+  "view": {
+    "title": "Detalles del Puesto",
+    "description": "Ver información del puesto."
+  },
+  "delete": {
+    "title": "Eliminar Puesto",
+    "description": "¿Estás seguro de que deseas eliminar este puesto? Esta acción no se puede deshacer.",
+    "confirmButton": "Eliminar Puesto"
+  },
+  "fields": {
+    "name": "Nombre",
+    "scopeType": "Tipo de Alcance",
+    "isSingleSeat": "Asiento Único"
+  },
+  "pagination": {
+    "showing": "Mostrando {start} a {end} de {total} entradas",
+    "rows": "Filas"
+  },
+  "form": {
+    "name": {
+      "label": "Nombre del Puesto",
+      "placeholder": "Ingresa el nombre del puesto"
+    },
+    "scopeType": {
+      "label": "Tipo de Alcance",
+      "placeholder": "Seleccionar tipo de alcance",
+      "faculty": "Facultad",
+      "studyProgram": "Programa de Estudio"
+    },
+    "isSingleSeat": {
+      "label": "Asiento Único"
+    },
+    "resetButton": "Restablecer",
+    "saveButton": "Guardar Cambios",
+    "savingText": "Guardando..."
+  },
+  "table": {
+    "no": "No",
+    "name": "Nombre",
+    "scopeType": "Tipo de Alcance",
+    "isSingleSeat": "Asiento Único",
+    "createdAt": "Fecha de Creación",
+    "actions": "Acciones",
+    "noResults": "No se encontraron puestos"
+  },
+  "filters": {
+    "allScopeTypes": "Todos los Tipos de Alcance",
+    "scopeTypePlaceholder": "Filtrar por tipo de alcance"
+  }
+}

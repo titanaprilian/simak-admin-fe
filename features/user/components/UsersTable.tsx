@@ -76,8 +76,6 @@ const TableSkeleton = () => (
   </>
 );
 
-
-
 export function UsersTable({
   data,
   isLoading,
@@ -96,7 +94,6 @@ export function UsersTable({
   const tableConfig = userManagementConfig.table;
   const tableRef = useRef<HTMLDivElement>(null);
 
-  // Default to true if permissions not provided (backward compatibility)
   const canView = permissions?.canRead ?? true;
   const canEdit = permissions?.canUpdate ?? true;
   const canDelete = permissions?.canDelete ?? true;
@@ -114,36 +111,21 @@ export function UsersTable({
   return (
     <Card>
       <CardContent className="p-0">
-        {/* Desktop Table View - hidden on mobile, visible on lg+ */}
         <div ref={tableRef} className="hidden md:block relative w-full overflow-auto">
           <Table className="w-full">
             <TableHeader>
               <TableRow>
-                <TableHead className="w-[50px] px-4 py-3">
-                  {t(tableConfig.no)}
-                </TableHead>
-                <TableHead className="min-w-[120px] px-4 py-3">
-                  {t(tableConfig.name)}
-                </TableHead>
-                <TableHead className="min-w-[140px] px-4 py-3">
-                  {t(tableConfig.nik)}
-                </TableHead>
-                <TableHead className="min-w-[180px] px-4 py-3">
-                  {t(tableConfig.email)}
-                </TableHead>
-                <TableHead className="min-w-[100px] px-4 py-3">
-                  {t(tableConfig.role)}
-                </TableHead>
-                <TableHead className="min-w-[100px] px-4 py-3">
-                  {t(tableConfig.status)}
-                </TableHead>
+                <TableHead className="w-[50px] px-4 py-3">{t(tableConfig.no)}</TableHead>
+                <TableHead className="min-w-[120px] px-4 py-3">{t(tableConfig.name)}</TableHead>
+                <TableHead className="min-w-[140px] px-4 py-3">{t(tableConfig.nik)}</TableHead>
+                <TableHead className="min-w-[180px] px-4 py-3">{t(tableConfig.email)}</TableHead>
+                <TableHead className="min-w-[100px] px-4 py-3">{t(tableConfig.role)}</TableHead>
+                <TableHead className="min-w-[100px] px-4 py-3">{t(tableConfig.status)}</TableHead>
                 <TableHead className="hidden md:table-cell min-w-[120px] px-4 py-3">
                   {t(tableConfig.createdAt)}
                 </TableHead>
                 {showActions && (
-                  <TableHead className="w-[100px] px-4 py-3">
-                    {t(tableConfig.actions)}
-                  </TableHead>
+                  <TableHead className="w-[100px] px-4 py-3">{t(tableConfig.actions)}</TableHead>
                 )}
               </TableRow>
             </TableHeader>
@@ -152,10 +134,7 @@ export function UsersTable({
                 <TableSkeleton />
               ) : data.length === 0 ? (
                 <TableRow>
-                  <TableCell
-                    colSpan={noResultsColSpan}
-                    className="h-24 text-center text-muted-foreground"
-                  >
+                  <TableCell colSpan={noResultsColSpan} className="h-24 text-center text-muted-foreground">
                     {t(tableConfig.noResults)}
                   </TableCell>
                 </TableRow>
@@ -167,15 +146,9 @@ export function UsersTable({
                         {(page - 1) * limit + index + 1}
                       </span>
                     </TableCell>
-                    <TableCell className="font-medium px-4 py-3">
-                      {user.name}
-                    </TableCell>
-                    <TableCell className="text-muted-foreground px-4 py-3">
-                      {user.loginId || "-"}
-                    </TableCell>
-                    <TableCell className="text-muted-foreground px-4 py-3">
-                      {user.email}
-                    </TableCell>
+                    <TableCell className="font-medium px-4 py-3">{user.name}</TableCell>
+                    <TableCell className="text-muted-foreground px-4 py-3">{user.loginId || "-"}</TableCell>
+                    <TableCell className="text-muted-foreground px-4 py-3">{user.email}</TableCell>
                     <TableCell className="px-4 py-3">
                       <Badge variant="secondary">{user.roleName}</Badge>
                     </TableCell>
@@ -186,14 +159,8 @@ export function UsersTable({
                             user.isActive ? "text-green-500" : "text-red-500"
                           }`}
                         />
-                        <span
-                          className={
-                            user.isActive ? "text-green-700" : "text-red-700"
-                          }
-                        >
-                          {user.isActive
-                            ? t("common.active")
-                            : t("common.inactive")}
+                        <span className={user.isActive ? "text-green-700" : "text-red-700"}>
+                          {user.isActive ? t("common.active") : t("common.inactive")}
                         </span>
                       </div>
                     </TableCell>
@@ -246,7 +213,6 @@ export function UsersTable({
           </Table>
         </div>
 
-        {/* Mobile Cards View - visible on mobile, hidden on lg+ */}
         <div ref={tableRef} className="md:hidden p-4">
           {isLoading ? (
             <div className="flex flex-col gap-4">

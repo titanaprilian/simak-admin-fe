@@ -1,0 +1,90 @@
+{
+  "label": "dosen",
+  "pageTitle": "Manajemen Dosen",
+  "description": "Kelola dosen dan profil akademiknya",
+  "filterDescription": "Cari dan filter data dosen",
+  "searchPlaceholder": "Cari dosen...",
+  "button": {
+    "view": "Lihat",
+    "edit": "Ubah",
+    "delete": "Hapus"
+  },
+  "add": {
+    "title": "Tambah Dosen Baru",
+    "description": "Isi informasi di bawah ini untuk menambahkan dosen baru."
+  },
+  "edit": {
+    "title": "Ubah Dosen",
+    "description": "Perbarui informasi dosen di bawah ini."
+  },
+  "view": {
+    "title": "Detail Dosen",
+    "description": "Lihat informasi dosen."
+  },
+  "delete": {
+    "title": "Hapus Dosen",
+    "description": "Apakah Anda yakin ingin menghapus dosen ini? Tindakan ini tidak dapat dibatalkan.",
+    "confirmButton": "Hapus Dosen"
+  },
+  "fields": {
+    "fullName": "Nama Lengkap",
+    "gender": "Jenis Kelamin",
+    "nidn": "NIDN",
+    "studyProgram": "Program Studi",
+    "email": "Email"
+  },
+  "filters": {
+    "allStudyPrograms": "Semua Program Studi",
+    "studyProgramPlaceholder": "Filter berdasarkan program studi"
+  },
+  "pagination": {
+    "showing": "Menampilkan {start} sampai {end} dari {total} data",
+    "rows": "Baris"
+  },
+  "form": {
+    "faculty": {
+      "label": "Fakultas",
+      "placeholder": "Pilih fakultas",
+      "hint": "Pilih fakultas terlebih dahulu untuk memfilter program studi."
+    },
+    "fullName": {
+      "label": "Nama Lengkap",
+      "placeholder": "Masukkan nama lengkap dosen"
+    },
+    "user": {
+      "label": "Akun Pengguna",
+      "searchPlaceholder": "Cari pengguna berdasarkan NIK/email...",
+      "placeholder": "Pilih akun pengguna",
+      "hint": "Pilih akun yang akan dipakai dosen untuk login.",
+      "noResults": "Pengguna tidak ditemukan"
+    },
+    "gender": {
+      "label": "Jenis Kelamin",
+      "placeholder": "Pilih jenis kelamin",
+      "male": "Laki-laki",
+      "female": "Perempuan"
+    },
+    "studyProgram": {
+      "label": "Program Studi",
+      "placeholder": "Pilih program studi",
+      "facultyFirstHint": "Pilih fakultas terlebih dahulu untuk memuat program studi."
+    },
+    "nidn": {
+      "label": "NIDN",
+      "placeholder": "Masukkan NIDN (opsional)"
+    },
+    "resetButton": "Reset",
+    "saveButton": "Simpan Perubahan",
+    "savingText": "Menyimpan..."
+  },
+  "table": {
+    "no": "No",
+    "fullName": "Nama Lengkap",
+    "gender": "Jenis Kelamin",
+    "nidn": "NIDN",
+    "studyProgram": "Program Studi",
+    "createdAt": "Dibuat Pada",
+    "actions": "Aksi",
+    "noResults": "Data dosen tidak ditemukan"
+  }
+}

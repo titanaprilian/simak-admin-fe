@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { ThemeSwitcher } from "./ThemeSwitcher";
 import { useTranslations } from "@/lib/i18n/useTranslation";
 
 function getDisplayName(name?: string, roleName?: string): string {
@@ -55,7 +56,7 @@ export function Navbar({
   const displayInitial = getDisplayInitial(user?.name, user?.roleName);
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b bg-background px-6">
+    <header className="sticky top-0 z-30 flex min-h-20 w-full items-center justify-between border-b bg-background px-6 py-2">
       {/* Left side: Menu button (mobile) + Page title */}
       <div className="flex items-center gap-4">
         {/* Hamburger menu button - only visible on mobile */}
@@ -75,6 +76,7 @@ export function Navbar({
       {/* User Profile Dropdown */}
       <div className="flex items-center gap-2">
         <LanguageSwitcher />
+        <ThemeSwitcher />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="flex items-center gap-3 px-2">

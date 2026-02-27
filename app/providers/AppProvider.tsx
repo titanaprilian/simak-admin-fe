@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AuthProvider } from "@/features/auth";
 import { PermissionsProvider } from "@/features/rbac/context/PermissionsProvider";
 import { I18nProvider } from "./I18nProvider";
+import { ThemeProvider } from "./ThemeProvider";
 
 /**
  * AppProviders component that wraps the application with necessary context providers.
@@ -39,11 +40,13 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <PermissionsProvider>
-          <I18nProvider>{children}</I18nProvider>
-        </PermissionsProvider>
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <PermissionsProvider>
+            <I18nProvider>{children}</I18nProvider>
+          </PermissionsProvider>
+        </AuthProvider>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }

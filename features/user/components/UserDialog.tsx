@@ -10,9 +10,13 @@ import {
 } from "@/components/ui/dialog";
 import { UserForm } from "./UserForm";
 import { UserView } from "./UserView";
-import { User, UserDialogMode } from "../types";
+import { StudyProgramOption, User, UserDialogMode } from "../types";
 import { UserFormData } from "../schema/userFormSchema";
-import { useFetchRole, useFetchUserById } from "../hooks/useUser";
+import {
+  useFetchLecturerProfileById,
+  useFetchRole,
+  useFetchUserById,
+} from "../hooks/useUser";
 import { userManagementConfig } from "../config/userManagement";
 
 interface UserDialogProps {
@@ -22,6 +26,8 @@ interface UserDialogProps {
   onClose: () => void;
   onSubmit: (data: UserFormData) => void;
   isLoading?: boolean;
+  studyPrograms?: StudyProgramOption[];
+  isLoadingStudyPrograms?: boolean;
 }
 
 export function UserDialog({
@@ -31,36 +37,66 @@ export function UserDialog({
   onClose,
   onSubmit,
   isLoading,
+  studyPrograms,
+  isLoadingStudyPrograms,
 }: UserDialogProps) {
   const t = useTranslations();
   const { data: rolesData, isLoading: rolesLoading } = useFetchRole();
-  
+
   const { data: userData, isLoading: userLoading } = useFetchUserById(
-    (mode === "view" || mode === "edit") && selectedUser ? selectedUser.id : null
+    (mode === "view" || mode === "edit") && selectedUser ? selectedUser.id : null,
   );
+  const targetRoleName =
+    userData?.roleName || selectedUser?.roleName || "";
+  const isTargetSuperAdmin =
+    targetRoleName.replace(/\s+/g, "").toLowerCase() === "superadmin";
+  const shouldFetchLecturer =
+    (mode === "view" || mode === "edit") &&
+    Boolean(selectedUser) &&
+    !isTargetSuperAdmin;
+
+  const { data: lecturerData, isLoading: lecturerLoading } =
+    useFetchLecturerProfileById(
+      shouldFetchLecturer && selectedUser ? selectedUser.id : null,
+      shouldFetchLecturer,
+    );
 
   const dialogConfig = userManagementConfig.dialog[mode];
   const Icon = dialogConfig.icon;
 
-  const isViewLoading = mode === "view" && userLoading;
-  const isEditLoading = mode === "edit" && userLoading;
+  const isViewLoading = mode === "view" && (userLoading || lecturerLoading);
+  const isEditLoading = mode === "edit" && (userLoading || lecturerLoading);
   const isFormLoading = isLoading || isEditLoading;
 
   const defaultValues: UserFormData | undefined = userData
     ? {
+        accountType: isTargetSuperAdmin ? "admin" : "dosen",
         loginId: userData.loginId || "",
         email: userData.email,
         roleId: userData.roleId as UserFormData["roleId"],
         status: userData.isActive ? "active" : "inactive",
+        lecturerFullName: lecturerData?.fullName || "",
+        lecturerGender: lecturerData?.gender || "MALE",
+        lecturerStudyProgramId: lecturerData?.studyProgramId || "",
+        lecturerNidn: lecturerData?.nidn || "",
       }
     : mode === "edit" && userLoading
     ? undefined
     : selectedUser
     ? {
+        accountType:
+          selectedUser.roleName?.replace(/\s+/g, "").toLowerCase() ===
+          "superadmin"
+            ? "admin"
+            : "dosen",
         loginId: selectedUser.loginId || "",
         email: selectedUser.email,
         roleId: selectedUser.roleId as UserFormData["roleId"],
         status: selectedUser.isActive ? "active" : "inactive",
+        lecturerFullName: lecturerData?.fullName || "",
+        lecturerGender: lecturerData?.gender || "MALE",
+        lecturerStudyProgramId: lecturerData?.studyProgramId || "",
+        lecturerNidn: lecturerData?.nidn || "",
       }
     : undefined;
 
@@ -84,10 +120,11 @@ export function UserDialog({
         </DialogHeader>
 
         {mode === "view" ? (
-          <UserView 
-            user={userData || selectedUser} 
-            roles={rolesData?.data} 
-            isLoading={isViewLoading} 
+          <UserView
+            user={userData || selectedUser}
+            roles={rolesData?.data}
+            lecturer={lecturerData}
+            isLoading={isViewLoading}
           />
         ) : (
           <UserForm
@@ -96,6 +133,8 @@ export function UserDialog({
             isLoading={isFormLoading}
             roles={rolesData?.data}
             isLoadingRoles={rolesLoading}
+            studyPrograms={studyPrograms}
+            isLoadingStudyPrograms={isLoadingStudyPrograms}
           />
         )}
       </DialogContent>

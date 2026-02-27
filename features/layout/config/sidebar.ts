@@ -5,6 +5,7 @@ import {
   Shield,
   Building2,
   BookOpen,
+  Briefcase,
 } from "lucide-react";
 
 /**
@@ -94,6 +95,12 @@ export const sidebarConfig: SidebarNavItem[] = [
         icon: BookOpen,
         href: "/management/study-programs",
         feature: "studyProgram_management",
+      },
+      {
+        labelKey: "navigation.positions",
+        icon: Briefcase,
+        href: "/positions",
+        feature: "position_management",
       },
     ],
   },

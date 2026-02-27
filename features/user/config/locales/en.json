@@ -4,6 +4,11 @@
   "description": "Manage user accounts and their access rights",
   "filterDescription": "Search and filter users",
   "searchPlaceholder": "Search users...",
+  "tabs": {
+    "plain": "Plain User",
+    "lecturer": "Lecturer / Dosen",
+    "student": "Student / Mahasiswa"
+  },
   "button": {
     "view": "View",
     "edit": "Edit",
@@ -66,7 +71,31 @@
     },
     "resetButton": "Reset",
     "saveButton": "Save Changes",
-    "savingText": "Saving..."
+    "savingText": "Saving...",
+    "accountType": {
+      "label": "Account Type",
+      "placeholder": "Select account type",
+      "admin": "Admin User",
+      "lecturer": "Dosen User"
+    },
+    "lecturerFullName": {
+      "label": "Lecturer Full Name",
+      "placeholder": "Enter lecturer full name"
+    },
+    "lecturerGender": {
+      "label": "Lecturer Gender",
+      "placeholder": "Select lecturer gender",
+      "male": "Male",
+      "female": "Female"
+    },
+    "lecturerNidn": {
+      "label": "Lecturer NIDN",
+      "placeholder": "Enter lecturer NIDN (optional)"
+    },
+    "lecturerStudyProgram": {
+      "label": "Lecturer Study Program",
+      "placeholder": "Select study program"
+    }
   },
   "table": {
     "no": "No",
@@ -78,5 +107,119 @@
     "createdAt": "Created At",
     "actions": "Actions",
     "noResults": "No users found"
+  },
+  "student": {
+    "pageTitle": "Student Management",
+    "description": "Manage student data",
+    "filterDescription": "Search and filter student data",
+    "searchPlaceholder": "Search students...",
+    "add": {
+      "title": "Add New Student",
+      "description": "Fill in the information below to add a new student."
+    },
+    "edit": {
+      "title": "Edit Student",
+      "description": "Update the student information below."
+    },
+    "view": {
+      "title": "Student Details",
+      "description": "View student information."
+    },
+    "delete": {
+      "title": "Delete Student",
+      "description": "Are you sure you want to delete this student? This action cannot be undone.",
+      "confirmButton": "Delete Student"
+    },
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "phoneNumber": "Phone Number",
+      "address": "Address",
+      "birthYear": "Birth Year",
+      "cityBirth": "City of Birth",
+      "gender": "Gender",
+      "generation": "Generation",
+      "jenis": "Type",
+      "kelas": "Class",
+      "semester": "Semester",
+      "isActive": "Status"
+    },
+    "pagination": {
+      "showing": "Showing {start} to {end} of {total} data",
+      "rows": "Rows"
+    },
+    "form": {
+      "name": {
+        "label": "Full Name",
+        "placeholder": "Enter full name"
+      },
+      "email": {
+        "label": "Email Address",
+        "placeholder": "Enter email address"
+      },
+      "phoneNumber": {
+        "label": "Phone Number",
+        "placeholder": "Enter phone number"
+      },
+      "address": {
+        "label": "Address",
+        "placeholder": "Enter address"
+      },
+      "birthYear": {
+        "label": "Birth Year",
+        "placeholder": "Enter birth year"
+      },
+      "cityBirth": {
+        "label": "City of Birth",
+        "placeholder": "Enter city of birth"
+      },
+      "gender": {
+        "label": "Gender",
+        "placeholder": "Select gender",
+        "male": "Male",
+        "female": "Female"
+      },
+      "generation": {
+        "label": "Generation",
+        "placeholder": "Enter generation"
+      },
+      "jenis": {
+        "label": "Type",
+        "placeholder": "Select type",
+        "reguler": "Regular",
+        "reguler_transfer": "Regular Transfer"
+      },
+      "kelas": {
+        "label": "Class",
+        "placeholder": "Enter class"
+      },
+      "semester": {
+        "label": "Semester",
+        "placeholder": "Select semester"
+      },
+      "isActive": {
+        "label": "Active Status",
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "resetButton": "Reset",
+      "saveButton": "Save Changes",
+      "savingText": "Saving..."
+    },
+    "table": {
+      "no": "No",
+      "name": "Name",
+      "email": "Email",
+      "generation": "Generation",
+      "kelas": "Class",
+      "semester": "Semester",
+      "isActive": "Status",
+      "actions": "Actions",
+      "noResults": "No students found"
+    },
+    "filters": {
+      "allStatus": "All Status",
+      "statusPlaceholder": "Filter by status"
+    }
   }
 }

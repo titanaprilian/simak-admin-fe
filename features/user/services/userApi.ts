@@ -1,4 +1,4 @@
-import { User, UsersResponse, DeleteResponse, UserFilters, ApiUsersResponse, ApiUserResponse, ApiDeleteResponse, ApiRolesResponse } from "../types";
+import { User, UsersResponse, UserFilters, ApiUsersResponse, ApiUserResponse, ApiDeleteResponse, ApiRolesResponse, ApiStudyProgramOptionsResponse, StudyProgramOption, ApiErrorResponse, ApiUserLecturerResponse, UserLecturerDetail } from "../types";
 import { UserFormData } from "../schema/userFormSchema";
 import { ApiAxios } from "@utils/axios";
 
@@ -86,4 +86,95 @@ export async function updateUser(
 export async function fetchRoles(): Promise<ApiRolesResponse> {
   const { data } = await ApiAxios.get<ApiRolesResponse>("/rbac/roles/options");
   return data;
+}
+
+export async function fetchStudyProgramOptions(): Promise<StudyProgramOption[]> {
+  const { data } = await ApiAxios.get<ApiStudyProgramOptionsResponse>(
+    "/study-programs/options",
+  );
+  return data.data;
+}
+
+export async function createLecturerProfile(data: {
+  userId: string;
+  fullName: string;
+  gender: "MALE" | "FEMALE";
+  studyProgramId: string;
+  nidn?: string;
+}): Promise<{ message: string }> {
+  const { data: result } = await ApiAxios.post<ApiErrorResponse>("/lecturers", {
+    userId: data.userId,
+    fullName: data.fullName,
+    gender: data.gender,
+    studyProgramId: data.studyProgramId,
+    nidn: data.nidn || undefined,
+  });
+
+  return {
+    message: result.message,
+  };
+}
+
+export async function fetchLecturerProfileById(
+  id: string,
+): Promise<UserLecturerDetail> {
+  const { data } = await ApiAxios.get<ApiUserLecturerResponse>(`/lecturers/${id}`);
+  return data.data;
+}
+
+export async function updateLecturerProfile(
+  id: string,
+  data: {
+    fullName: string;
+    gender: "MALE" | "FEMALE";
+    studyProgramId: string;
+    nidn?: string;
+  },
+): Promise<{ message: string }> {
+  const { data: result } = await ApiAxios.patch<ApiErrorResponse>(
+    `/lecturers/${id}`,
+    {
+      fullName: data.fullName,
+      gender: data.gender,
+      studyProgramId: data.studyProgramId,
+      nidn: data.nidn || undefined,
+    },
+  );
+
+  return {
+    message: result.message,
+  };
+}
+
+export interface CreateUserLecturerPayload {
+  loginId: string;
+  email: string;
+  password: string;
+  roleId: string;
+  isActive: boolean;
+  lecturerFullName: string;
+  lecturerGender: "MALE" | "FEMALE";
+  lecturerStudyProgramId: string;
+  lecturerNidn?: string;
+}
+
+export async function createUserLecturer(
+  data: CreateUserLecturerPayload,
+): Promise<{ user: User; message: string }> {
+  const { data: result } = await ApiAxios.post<ApiUserResponse>("/user-lecturers", {
+    loginId: data.loginId,
+    email: data.email,
+    password: data.password,
+    roleId: data.roleId,
+    isActive: data.isActive,
+    lecturerFullName: data.lecturerFullName,
+    lecturerGender: data.lecturerGender,
+    lecturerStudyProgramId: data.lecturerStudyProgramId,
+    lecturerNidn: data.lecturerNidn || undefined,
+  });
+
+  return {
+    user: result.data,
+    message: result.message,
+  };
 }

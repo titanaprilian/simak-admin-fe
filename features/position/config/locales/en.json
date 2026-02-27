@@ -1,0 +1,74 @@
+{
+  "label": "position",
+  "pageTitle": "Position Management",
+  "description": "Manage positions and their configurations",
+  "filterDescription": "Search and filter positions",
+  "searchPlaceholder": "Search positions...",
+  "tabs": {
+    "plain": "Plain User",
+    "lecturer": "Lecturer / Dosen",
+    "student": "Student / Mahasiswa"
+  },
+  "button": {
+    "view": "View",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "add": {
+    "title": "Add New Position",
+    "description": "Fill in the information below to create a new position."
+  },
+  "edit": {
+    "title": "Edit Position",
+    "description": "Update the position information below."
+  },
+  "view": {
+    "title": "Position Details",
+    "description": "View the position information."
+  },
+  "delete": {
+    "title": "Delete Position",
+    "description": "Are you sure you want to delete this position? This action cannot be undone.",
+    "confirmButton": "Delete Position"
+  },
+  "fields": {
+    "name": "Name",
+    "scopeType": "Scope Type",
+    "isSingleSeat": "Single Seat"
+  },
+  "pagination": {
+    "showing": "Showing {start} to {end} of {total} entries",
+    "rows": "Rows"
+  },
+  "form": {
+    "name": {
+      "label": "Position Name",
+      "placeholder": "Enter position name"
+    },
+    "scopeType": {
+      "label": "Scope Type",
+      "placeholder": "Select scope type",
+      "faculty": "Faculty",
+      "studyProgram": "Study Program"
+    },
+    "isSingleSeat": {
+      "label": "Single Seat"
+    },
+    "resetButton": "Reset",
+    "saveButton": "Save Changes",
+    "savingText": "Saving..."
+  },
+  "table": {
+    "no": "No",
+    "name": "Name",
+    "scopeType": "Scope Type",
+    "isSingleSeat": "Single Seat",
+    "createdAt": "Created At",
+    "actions": "Actions",
+    "noResults": "No positions found"
+  },
+  "filters": {
+    "allScopeTypes": "All Scope Types",
+    "scopeTypePlaceholder": "Filter by scope type"
+  }
+}

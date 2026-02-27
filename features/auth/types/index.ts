@@ -8,6 +8,18 @@ export interface User {
   email: string;
   name: string;
   roleName?: string;
+  facultyId?: string;
+  studyProgramId?: string;
+  faculty?: {
+    id?: string;
+  };
+  studyProgram?: {
+    id?: string;
+    facultyId?: string;
+    faculty?: {
+      id?: string;
+    };
+  };
 }
 
 export interface AuthResponseData {

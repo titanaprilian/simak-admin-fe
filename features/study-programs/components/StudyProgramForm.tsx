@@ -52,7 +52,8 @@ export function StudyProgramForm({
   const selectedFacultyId = form.watch("facultyId");
   const codeValue = form.watch("code");
   const selectedFacultyCode =
-    facultyOptions.find((faculty) => faculty.id === selectedFacultyId)?.code || "";
+    facultyOptions.find((faculty) => faculty.id === selectedFacultyId)?.code ||
+    "";
 
   useEffect(() => {
     if (defaultValues) {
@@ -62,13 +63,15 @@ export function StudyProgramForm({
 
   const handleSubmit = (data: StudyProgramFormData) => {
     const selectedFacultyCode =
-      facultyOptions.find((faculty) => faculty.id === data.facultyId)?.code || "";
+      facultyOptions.find((faculty) => faculty.id === data.facultyId)?.code ||
+      "";
     const inputCode = data.code.trim();
 
-    const composedCode =
-      selectedFacultyCode && !inputCode.startsWith(selectedFacultyCode)
-        ? `${selectedFacultyCode}${inputCode}`
-        : inputCode;
+    const composedCode = selectedFacultyCode
+      ? `${selectedFacultyCode}${inputCode}`
+      : inputCode;
+
+    console.log("Kode yang telah digabung: ", composedCode);
 
     onSubmit({
       ...data,

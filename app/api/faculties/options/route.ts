@@ -1,12 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { API_ENDPOINTS } from "@api/api";
 
+const FACULTY_OPTIONS_LIMIT = "100";
+
 export async function GET(request: NextRequest) {
   try {
     const authHeader = request.headers.get("authorization");
     const acceptLanguage = request.headers.get("accept-language");
+    const optionsUrl = new URL(API_ENDPOINTS.FACULTIES.OPTIONS);
+    optionsUrl.searchParams.set("limit", FACULTY_OPTIONS_LIMIT);
 
-    const response = await fetch(API_ENDPOINTS.FACULTIES.OPTIONS, {
+    const response = await fetch(optionsUrl.toString(), {
       method: "GET",
       headers: {
         "Content-Type": "application/json",

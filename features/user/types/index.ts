@@ -47,6 +47,45 @@ export interface ApiRolesResponse extends ApiErrorResponse {
   };
 }
 
+export interface StudyProgramOption {
+  id: string;
+  code: string;
+  name: string;
+}
+
+export interface ApiStudyProgramOptionsResponse extends ApiErrorResponse {
+  data: StudyProgramOption[];
+}
+
+export interface UserLecturerDetail {
+  id: string;
+  userId: string;
+  nidn?: string | null;
+  fullName: string;
+  gender: "MALE" | "FEMALE";
+  studyProgramId: string;
+  createdAt: string;
+  updatedAt: string;
+  user?: {
+    id: string;
+    email: string;
+  };
+  studyProgram?: {
+    id: string;
+    code: string;
+    name: string;
+    faculty?: {
+      id: string;
+      code: string;
+      name: string;
+    };
+  };
+}
+
+export interface ApiUserLecturerResponse extends ApiErrorResponse {
+  data: UserLecturerDetail;
+}
+
 export type User = ApiUser;
 
 export interface UsersResponse {

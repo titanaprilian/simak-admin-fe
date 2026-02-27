@@ -6,11 +6,18 @@
     "roles": "Role & Hak Akses",
     "faculties": "Fakultas",
     "studyPrograms": "Program Studi",
+    "positions": "Jabatan",
+    "lecturers": "Dosen",
     "settings": "Pengaturan",
     "profile": "Profil",
     "logout": "Keluar",
     "systemName": "SIMAK UMPO",
     "systemSubtitle": "Universitas Muhammadiyah Ponorogo",
     "systemVersion": "v1.0"
+  },
+  "theme": {
+    "light": "Terang",
+    "dark": "Gelap",
+    "system": "Sistem"
   }
 }

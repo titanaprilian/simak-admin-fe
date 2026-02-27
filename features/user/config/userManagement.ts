@@ -19,6 +19,13 @@ export const userManagementConfig = {
   filterDescriptionKey: "user.filterDescription",
   searchPlaceholderKey: "user.searchPlaceholder",
   avatarIcon: User,
+  studentConfig: {
+    pageTitleKey: "user.student.pageTitle",
+    descriptionKey: "user.student.description",
+    filterDescriptionKey: "user.student.filterDescription",
+    searchPlaceholderKey: "user.student.searchPlaceholder",
+    avatarIcon: User,
+  },
   viewFields: [
     {
       labelKey: "user.fields.name",
@@ -74,6 +81,12 @@ export const userManagementConfig = {
     rowsKey: "user.pagination.rows",
   },
   form: {
+    accountType: {
+      labelKey: "user.form.accountType.label",
+      placeholderKey: "user.form.accountType.placeholder",
+      adminKey: "user.form.accountType.admin",
+      lecturerKey: "user.form.accountType.lecturer",
+    },
     name: {
       labelKey: "user.form.name.label",
       placeholderKey: "user.form.name.placeholder",
@@ -99,6 +112,24 @@ export const userManagementConfig = {
     status: {
       labelKey: "user.form.status.label",
       placeholderKey: "user.form.status.placeholder",
+    },
+    lecturerFullName: {
+      labelKey: "user.form.lecturerFullName.label",
+      placeholderKey: "user.form.lecturerFullName.placeholder",
+    },
+    lecturerGender: {
+      labelKey: "user.form.lecturerGender.label",
+      placeholderKey: "user.form.lecturerGender.placeholder",
+      maleKey: "user.form.lecturerGender.male",
+      femaleKey: "user.form.lecturerGender.female",
+    },
+    lecturerNidn: {
+      labelKey: "user.form.lecturerNidn.label",
+      placeholderKey: "user.form.lecturerNidn.placeholder",
+    },
+    lecturerStudyProgram: {
+      labelKey: "user.form.lecturerStudyProgram.label",
+      placeholderKey: "user.form.lecturerStudyProgram.placeholder",
     },
     resetButton: "user.form.resetButton",
     saveButton: "user.form.saveButton",

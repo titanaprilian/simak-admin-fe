@@ -2,17 +2,18 @@
 
 import { useTranslations } from "@/lib/i18n/useTranslation";
 import { Circle } from "lucide-react";
-import { User as UserType, Role } from "../types";
+import { User as UserType, Role, UserLecturerDetail } from "../types";
 import { userManagementConfig } from "../config/userManagement";
 import { UserViewSkeleton } from "./UserViewSkeleton";
 
 interface UserViewProps {
   user: UserType | null | undefined;
   roles?: Role[];
+  lecturer?: UserLecturerDetail;
   isLoading?: boolean;
 }
 
-export function UserView({ user, roles, isLoading }: UserViewProps) {
+export function UserView({ user, roles, lecturer, isLoading }: UserViewProps) {
   const t = useTranslations();
 
   if (isLoading) {
@@ -54,6 +55,10 @@ export function UserView({ user, roles, isLoading }: UserViewProps) {
   });
 
   const AvatarIcon = userManagementConfig.avatarIcon;
+  const lecturerGenderLabel =
+    lecturer?.gender === "FEMALE"
+      ? t("user.form.lecturerGender.female")
+      : t("user.form.lecturerGender.male");
 
   return (
     <div className="space-y-4">
@@ -98,6 +103,42 @@ export function UserView({ user, roles, isLoading }: UserViewProps) {
           </div>
         ))}
       </div>
+
+      {lecturer && (
+        <div className="rounded-lg border">
+          <div className="px-3 py-2.5 border-b">
+            <p className="text-xs text-muted-foreground">
+              {t("user.form.accountType.lecturer")}
+            </p>
+          </div>
+          <div className="px-3 py-2.5 border-b">
+            <p className="text-xs text-muted-foreground">
+              {t("user.form.lecturerFullName.label")}
+            </p>
+            <p className="font-medium text-sm">{lecturer.fullName || "-"}</p>
+          </div>
+          <div className="px-3 py-2.5 border-b">
+            <p className="text-xs text-muted-foreground">
+              {t("user.form.lecturerGender.label")}
+            </p>
+            <p className="font-medium text-sm">{lecturerGenderLabel}</p>
+          </div>
+          <div className="px-3 py-2.5 border-b">
+            <p className="text-xs text-muted-foreground">
+              {t("user.form.lecturerNidn.label")}
+            </p>
+            <p className="font-medium text-sm">{lecturer.nidn || "-"}</p>
+          </div>
+          <div className="px-3 py-2.5">
+            <p className="text-xs text-muted-foreground">
+              {t("user.form.lecturerStudyProgram.label")}
+            </p>
+            <p className="font-medium text-sm">
+              {lecturer.studyProgram?.name || lecturer.studyProgramId || "-"}
+            </p>
+          </div>
+        </div>
+      )}
 
       <div className="text-[10px] text-muted-foreground space-y-0.5">
         <p>Created: {new Date(user.createdAt).toLocaleString()}</p>

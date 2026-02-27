@@ -1,0 +1,90 @@
+{
+  "label": "docente",
+  "pageTitle": "Gestión de Docentes",
+  "description": "Gestiona docentes y su perfil académico",
+  "filterDescription": "Buscar y filtrar docentes",
+  "searchPlaceholder": "Buscar docentes...",
+  "button": {
+    "view": "Ver",
+    "edit": "Editar",
+    "delete": "Eliminar"
+  },
+  "add": {
+    "title": "Agregar Nuevo Docente",
+    "description": "Complete la información para crear un nuevo docente."
+  },
+  "edit": {
+    "title": "Editar Docente",
+    "description": "Actualice la información del docente."
+  },
+  "view": {
+    "title": "Detalle del Docente",
+    "description": "Ver la información del docente."
+  },
+  "delete": {
+    "title": "Eliminar Docente",
+    "description": "¿Está seguro de que desea eliminar este docente? Esta acción no se puede deshacer.",
+    "confirmButton": "Eliminar Docente"
+  },
+  "fields": {
+    "fullName": "Nombre Completo",
+    "gender": "Género",
+    "nidn": "NIDN",
+    "studyProgram": "Programa de Estudio",
+    "email": "Correo"
+  },
+  "filters": {
+    "allStudyPrograms": "Todos los Programas",
+    "studyProgramPlaceholder": "Filtrar por programa"
+  },
+  "pagination": {
+    "showing": "Mostrando {start} a {end} de {total} registros",
+    "rows": "Filas"
+  },
+  "form": {
+    "faculty": {
+      "label": "Facultad",
+      "placeholder": "Seleccione facultad",
+      "hint": "Elija primero la facultad para filtrar los programas."
+    },
+    "fullName": {
+      "label": "Nombre Completo",
+      "placeholder": "Ingrese el nombre completo"
+    },
+    "user": {
+      "label": "Cuenta de Usuario",
+      "searchPlaceholder": "Buscar usuario por NIK/correo...",
+      "placeholder": "Seleccione cuenta de usuario",
+      "hint": "Seleccione la cuenta para el inicio de sesión del docente.",
+      "noResults": "No se encontró usuario"
+    },
+    "gender": {
+      "label": "Género",
+      "placeholder": "Seleccione género",
+      "male": "Masculino",
+      "female": "Femenino"
+    },
+    "studyProgram": {
+      "label": "Programa de Estudio",
+      "placeholder": "Seleccione programa de estudio",
+      "facultyFirstHint": "Seleccione facultad primero para cargar programas de estudio."
+    },
+    "nidn": {
+      "label": "NIDN",
+      "placeholder": "Ingrese NIDN (opcional)"
+    },
+    "resetButton": "Restablecer",
+    "saveButton": "Guardar Cambios",
+    "savingText": "Guardando..."
+  },
+  "table": {
+    "no": "No",
+    "fullName": "Nombre Completo",
+    "gender": "Género",
+    "nidn": "NIDN",
+    "studyProgram": "Programa de Estudio",
+    "createdAt": "Creado El",
+    "actions": "Acciones",
+    "noResults": "No se encontraron docentes"
+  }
+}

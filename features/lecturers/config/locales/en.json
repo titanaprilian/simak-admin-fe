@@ -1,0 +1,90 @@
+{
+  "label": "lecturer",
+  "pageTitle": "Lecturer Management",
+  "description": "Manage lecturers and their academic profile",
+  "filterDescription": "Search and filter lecturers",
+  "searchPlaceholder": "Search lecturers...",
+  "button": {
+    "view": "View",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "add": {
+    "title": "Add New Lecturer",
+    "description": "Fill in the information below to create a new lecturer."
+  },
+  "edit": {
+    "title": "Edit Lecturer",
+    "description": "Update the lecturer information below."
+  },
+  "view": {
+    "title": "Lecturer Details",
+    "description": "View the lecturer information."
+  },
+  "delete": {
+    "title": "Delete Lecturer",
+    "description": "Are you sure you want to delete this lecturer? This action cannot be undone.",
+    "confirmButton": "Delete Lecturer"
+  },
+  "fields": {
+    "fullName": "Full Name",
+    "gender": "Gender",
+    "nidn": "NIDN",
+    "studyProgram": "Study Program",
+    "email": "Email"
+  },
+  "filters": {
+    "allStudyPrograms": "All Study Programs",
+    "studyProgramPlaceholder": "Filter by study program"
+  },
+  "pagination": {
+    "showing": "Showing {start} to {end} of {total} entries",
+    "rows": "Rows"
+  },
+  "form": {
+    "faculty": {
+      "label": "Faculty",
+      "placeholder": "Select faculty",
+      "hint": "Choose faculty first to filter study programs."
+    },
+    "fullName": {
+      "label": "Full Name",
+      "placeholder": "Enter lecturer full name"
+    },
+    "user": {
+      "label": "User Account",
+      "searchPlaceholder": "Search user by NIK/email...",
+      "placeholder": "Select user account",
+      "hint": "Select account for lecturer login.",
+      "noResults": "No user found"
+    },
+    "gender": {
+      "label": "Gender",
+      "placeholder": "Select gender",
+      "male": "Male",
+      "female": "Female"
+    },
+    "studyProgram": {
+      "label": "Study Program",
+      "placeholder": "Select study program",
+      "facultyFirstHint": "Select faculty first to load study programs."
+    },
+    "nidn": {
+      "label": "NIDN",
+      "placeholder": "Enter NIDN (optional)"
+    },
+    "resetButton": "Reset",
+    "saveButton": "Save Changes",
+    "savingText": "Saving..."
+  },
+  "table": {
+    "no": "No",
+    "fullName": "Full Name",
+    "gender": "Gender",
+    "nidn": "NIDN",
+    "studyProgram": "Study Program",
+    "createdAt": "Created At",
+    "actions": "Actions",
+    "noResults": "No lecturer found"
+  }
+}

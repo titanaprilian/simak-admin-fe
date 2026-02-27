@@ -9,6 +9,7 @@ import { extractApiError } from "@/lib/error";
 import {
   useFetchUser,
   useFetchRole,
+  useFetchStudyProgramOptions,
   useCreateUser,
   useUpdateUser,
   useDeleteUser,
@@ -23,6 +24,7 @@ export function useUserManagement() {
     limit: filters.limit,
   });
   const rolesQuery = useFetchRole();
+  const studyProgramsQuery = useFetchStudyProgramOptions();
   const deleteUser = useDeleteUser();
   const createUser = useCreateUser();
   const updateUser = useUpdateUser();
@@ -63,8 +65,9 @@ export function useUserManagement() {
 
   const handleUpdateUser = (data: UserFormData) => {
     if (!dialog.selectedUser) return;
+    const selectedUserId = dialog.selectedUser.id;
     updateUser.mutate(
-      { id: dialog.selectedUser.id, data },
+      { id: selectedUserId, data },
       {
         onSuccess: (response) => {
           dialog.close();
@@ -98,6 +101,8 @@ export function useUserManagement() {
     pagination: usersQuery.data?.pagination,
     roles: rolesQuery.data?.data,
     rolesLoading: rolesQuery.isLoading,
+    studyPrograms: studyProgramsQuery.data,
+    studyProgramsLoading: studyProgramsQuery.isLoading,
     usersLoading: usersQuery.isLoading,
     usersError: usersQuery.error,
     refetchUsers: usersQuery.refetch,

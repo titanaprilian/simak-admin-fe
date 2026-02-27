@@ -1,0 +1,74 @@
+{
+  "label": "jabatan",
+  "pageTitle": "Manajemen Jabatan",
+  "description": "Kelola jabatan dan konfigurasinya",
+  "filterDescription": "Cari dan filter jabatan",
+  "searchPlaceholder": "Cari jabatan...",
+  "tabs": {
+    "plain": "Pengguna Biasa",
+    "lecturer": "Dosen",
+    "student": "Mahasiswa"
+  },
+  "button": {
+    "view": "Lihat",
+    "edit": "Edit",
+    "delete": "Hapus"
+  },
+  "add": {
+    "title": "Tambah Jabatan Baru",
+    "description": "Isi informasi di bawah untuk membuat jabatan baru."
+  },
+  "edit": {
+    "title": "Edit Jabatan",
+    "description": "Perbarui informasi jabatan di bawah."
+  },
+  "view": {
+    "title": "Detail Jabatan",
+    "description": "Lihat informasi jabatan."
+  },
+  "delete": {
+    "title": "Hapus Jabatan",
+    "description": "Apakah Anda yakin ingin menghapus jabatan ini? Tindakan ini tidak dapat dibatalkan.",
+    "confirmButton": "Hapus Jabatan"
+  },
+  "fields": {
+    "name": "Nama",
+    "scopeType": "Tipe Cakupan",
+    "isSingleSeat": "Kursi Tunggal"
+  },
+  "pagination": {
+    "showing": "Menampilkan {start} hingga {end} dari {total} entri",
+    "rows": "Baris"
+  },
+  "form": {
+    "name": {
+      "label": "Nama Jabatan",
+      "placeholder": "Masukkan nama jabatan"
+    },
+    "scopeType": {
+      "label": "Tipe Cakupan",
+      "placeholder": "Pilih tipe cakupan",
+      "faculty": "Fakultas",
+      "studyProgram": "Program Studi"
+    },
+    "isSingleSeat": {
+      "label": "Kursi Tunggal"
+    },
+    "resetButton": "Reset",
+    "saveButton": "Simpan Perubahan",
+    "savingText": "Menyimpan..."
+  },
+  "table": {
+    "no": "No",
+    "name": "Nama",
+    "scopeType": "Tipe Cakupan",
+    "isSingleSeat": "Kursi Tunggal",
+    "createdAt": "Dibuat Pada",
+    "actions": "Aksi",
+    "noResults": "Tidak ada jabatan ditemukan"
+  },
+  "filters": {
+    "allScopeTypes": "Semua Tipe Cakupan",
+    "scopeTypePlaceholder": "Filter berdasarkan tipe cakupan"
+  }
+}

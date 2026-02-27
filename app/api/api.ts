@@ -11,6 +11,7 @@ export const API_ENDPOINTS = {
   },
   USERS: {
     LIST: `${API_URL}/users`,
+    OPTIONS: `${API_URL}/users/options`,
     CREATE: `${API_URL}/users`,
     GET_BY_ID: (id: string) => `${API_URL}/users/${id}`,
     UPDATE: (id: string) => `${API_URL}/users/${id}`,
@@ -36,12 +37,37 @@ export const API_ENDPOINTS = {
   },
   STUDY_PROGRAMS: {
     LIST: `${API_URL}/study-programs`,
+    OPTIONS: `${API_URL}/study-programs/options`,
     CREATE: `${API_URL}/study-programs`,
     GET_BY_ID: (id: string) => `${API_URL}/study-programs/${id}`,
     UPDATE: (id: string) => `${API_URL}/study-programs/${id}`,
     DELETE: (id: string) => `${API_URL}/study-programs/${id}`,
   },
+  LECTURERS: {
+    LIST: `${API_URL}/user-lecturers`,
+    CREATE: `${API_URL}/user-lecturers`,
+    GET_BY_ID: (id: string) => `${API_URL}/user-lecturers/${id}`,
+    UPDATE: (id: string) => `${API_URL}/user-lecturers/${id}`,
+    DELETE: (id: string) => `${API_URL}/user-lecturers/${id}`,
+  },
+  USER_STUDENTS: {
+    LIST: `${API_URL}/user-students`,
+    GET_BY_ID: (id: string) => `${API_URL}/user-students/${id}`,
+    CREATE: `${API_URL}/user-students`,
+    UPDATE: (id: string) => `${API_URL}/user-students/${id}`,
+    DELETE: (id: string) => `${API_URL}/user-students/${id}`,
+  },
+  USER_LECTURERS: {
+    CREATE: `${API_URL}/user-lecturers`,
+  },
   DASHBOARD: {
     LIST: `${API_URL}/dashboard`,
+  },
+  POSITIONS: {
+    LIST: `${API_URL}/positions`,
+    CREATE: `${API_URL}/positions`,
+    GET_BY_ID: (id: string) => `${API_URL}/positions/${id}`,
+    UPDATE: (id: string) => `${API_URL}/positions/${id}`,
+    DELETE: (id: string) => `${API_URL}/positions/${id}`,
   },
 };
