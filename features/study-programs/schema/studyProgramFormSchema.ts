@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const studyProgramFormSchema = z.object({
   facultyId: z.string().min(1, "Faculty is required"),
+  educationalProgramId: z.string().min(1, "Educational Program is required"),
   code: z
     .string()
     .min(1, "Code is required")

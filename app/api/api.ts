@@ -43,6 +43,9 @@ export const API_ENDPOINTS = {
     UPDATE: (id: string) => `${API_URL}/study-programs/${id}`,
     DELETE: (id: string) => `${API_URL}/study-programs/${id}`,
   },
+  EDUCATIONAL_PROGRAMS: {
+    OPTIONS: `${API_URL}/educational-programs/options`,
+  },
   LECTURERS: {
     LIST: `${API_URL}/user-lecturers`,
     CREATE: `${API_URL}/user-lecturers`,

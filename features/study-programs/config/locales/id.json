@@ -30,6 +30,7 @@
     "code": "Kode Program Studi",
     "name": "Nama",
     "faculty": "Fakultas",
+    "educationalProgram": "Program Pendidikan",
     "description": "Deskripsi"
   },
   "filters": {
@@ -44,6 +45,10 @@
     "faculty": {
       "label": "Fakultas",
       "placeholder": "Pilih fakultas"
+    },
+    "educationalProgram": {
+      "label": "Program Pendidikan",
+      "placeholder": "Pilih program pendidikan"
     },
     "code": {
       "label": "Kode Program Studi",

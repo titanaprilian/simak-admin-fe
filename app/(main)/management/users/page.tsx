@@ -217,6 +217,10 @@ function StudentPanel({
     students,
     pagination,
     studentsLoading,
+    roles,
+    rolesLoading,
+    studyPrograms,
+    studyProgramsLoading,
     dialog,
     deleteDialog,
     deleteStudent,
@@ -260,6 +264,9 @@ function StudentPanel({
         onClose={dialog.close}
         onSubmit={handleSubmit}
         isLoading={createStudentLoading || updateStudentLoading}
+        roles={roles}
+        studyProgramOptions={studyPrograms}
+        isLoadingStudyPrograms={studyProgramsLoading}
       />
       <DeleteStudentDialog
         student={deleteDialog.selectedStudent}

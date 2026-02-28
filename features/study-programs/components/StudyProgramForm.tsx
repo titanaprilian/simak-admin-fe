@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/select";
 import { studyProgramManagementConfig } from "../config/studyProgramManagement";
 import { useTranslations } from "@/lib/i18n/useTranslation";
-import { FacultyOption } from "../types";
+import { FacultyOption, EducationalProgramOption } from "../types";
 
 interface StudyProgramFormProps {
   defaultValues?: StudyProgramFormData;
@@ -28,6 +28,8 @@ interface StudyProgramFormProps {
   isLoading?: boolean;
   facultyOptions?: FacultyOption[];
   isLoadingFaculties?: boolean;
+  educationalProgramOptions?: EducationalProgramOption[];
+  isLoadingEducationalPrograms?: boolean;
 }
 
 export function StudyProgramForm({
@@ -36,6 +38,8 @@ export function StudyProgramForm({
   isLoading,
   facultyOptions = [],
   isLoadingFaculties,
+  educationalProgramOptions = [],
+  isLoadingEducationalPrograms,
 }: StudyProgramFormProps) {
   const t = useTranslations();
   const formConfig = studyProgramManagementConfig.form;
@@ -44,6 +48,7 @@ export function StudyProgramForm({
     resolver: zodResolver(studyProgramFormSchema),
     defaultValues: defaultValues || {
       facultyId: "",
+      educationalProgramId: "",
       code: "",
       name: "",
       description: "",
@@ -55,28 +60,46 @@ export function StudyProgramForm({
     facultyOptions.find((faculty) => faculty.id === selectedFacultyId)?.code ||
     "";
 
-  useEffect(() => {
-    if (defaultValues) {
-      form.reset(defaultValues);
+  const getSuffixFromCode = (code: string, facultyCode: string): string => {
+    if (!facultyCode || !code) return code;
+    if (code.startsWith(facultyCode)) {
+      return code.slice(facultyCode.length);
     }
-  }, [JSON.stringify(defaultValues)]);
+    return code;
+  };
+
+  useEffect(() => {
+    if (defaultValues && facultyOptions.length > 0) {
+      const currentFaculty = facultyOptions.find(
+        (f) => f.id === defaultValues.facultyId,
+      );
+      
+      const valuesToSet = { ...defaultValues };
+      
+      if (currentFaculty && defaultValues.code) {
+        valuesToSet.code = getSuffixFromCode(defaultValues.code, currentFaculty.code);
+      }
+      
+      form.reset(valuesToSet);
+    }
+  }, [JSON.stringify(defaultValues), facultyOptions.length]);
+
+  useEffect(() => {
+    if (defaultValues?.code && selectedFacultyId && selectedFacultyCode && codeValue) {
+      const originalFaculty = facultyOptions.find(
+        (f) => f.id === defaultValues.facultyId,
+      );
+      if (originalFaculty && selectedFacultyCode !== originalFaculty.code) {
+        const suffix = getSuffixFromCode(codeValue, originalFaculty.code);
+        if (suffix !== codeValue) {
+          form.setValue("code", suffix, { shouldValidate: false });
+        }
+      }
+    }
+  }, [selectedFacultyId]);
 
   const handleSubmit = (data: StudyProgramFormData) => {
-    const selectedFacultyCode =
-      facultyOptions.find((faculty) => faculty.id === data.facultyId)?.code ||
-      "";
-    const inputCode = data.code.trim();
-
-    const composedCode = selectedFacultyCode
-      ? `${selectedFacultyCode}${inputCode}`
-      : inputCode;
-
-    console.log("Kode yang telah digabung: ", composedCode);
-
-    onSubmit({
-      ...data,
-      code: composedCode,
-    });
+    onSubmit(data);
   };
 
   return (
@@ -140,21 +163,58 @@ export function StudyProgramForm({
         )}
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="name" className="text-sm font-medium">
-          {t(formConfig.name.labelKey)}
-        </Label>
-        <Input
-          id="name"
-          placeholder={t(formConfig.name.placeholderKey)}
-          {...form.register("name")}
-          disabled={isLoading}
-        />
-        {form.formState.errors.name && (
-          <p className="text-sm text-destructive">
-            {form.formState.errors.name.message}
-          </p>
-        )}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="space-y-2">
+          <Label htmlFor="name" className="text-sm font-medium">
+            {t(formConfig.name.labelKey)}
+          </Label>
+          <Input
+            id="name"
+            placeholder={t(formConfig.name.placeholderKey)}
+            {...form.register("name")}
+            disabled={isLoading}
+          />
+          {form.formState.errors.name && (
+            <p className="text-sm text-destructive">
+              {form.formState.errors.name.message}
+            </p>
+          )}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="educationalProgramId" className="text-sm font-medium">
+            {t(formConfig.educationalProgram.labelKey)}
+          </Label>
+          <Select
+            {...form.register("educationalProgramId")}
+            value={form.watch("educationalProgramId")}
+            onValueChange={(value) =>
+              form.setValue(
+                "educationalProgramId",
+                value as StudyProgramFormData["educationalProgramId"],
+              )
+            }
+            disabled={isLoading || isLoadingEducationalPrograms}
+          >
+            <SelectTrigger className="h-10 w-full">
+              <SelectValue
+                placeholder={t(formConfig.educationalProgram.placeholderKey)}
+              />
+            </SelectTrigger>
+            <SelectContent>
+              {educationalProgramOptions.map((program) => (
+                <SelectItem key={program.id} value={program.id}>
+                  {program.name} - {program.level}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {form.formState.errors.educationalProgramId && (
+            <p className="text-sm text-destructive">
+              {form.formState.errors.educationalProgramId.message}
+            </p>
+          )}
+        </div>
       </div>
 
       <div className="space-y-2">

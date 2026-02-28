@@ -12,6 +12,7 @@ import {
   useUpdateUserStudent,
   useDeleteUserStudent,
 } from "./useUserStudent";
+import { useFetchRole, useFetchStudyProgramOptions } from "./useUser";
 import type { UserStudent, UserStudentFilters, UserStudentFormData } from "../types/userStudent";
 import type { StudentFormData } from "../schema/studentFormSchema";
 
@@ -28,6 +29,9 @@ export function useStudentManagement() {
     page: filters.page,
     limit: filters.limit,
   });
+
+  const rolesQuery = useFetchRole();
+  const studyProgramsQuery = useFetchStudyProgramOptions();
 
   const createStudentMutation = useCreateUserStudent();
   const updateStudentMutation = useUpdateUserStudent();
@@ -72,6 +76,10 @@ export function useStudentManagement() {
     students: studentsQuery.data?.data || [],
     studentsLoading: studentsQuery.isLoading,
     pagination,
+    roles: rolesQuery.data?.data || [],
+    rolesLoading: rolesQuery.isLoading,
+    studyPrograms: studyProgramsQuery.data || [],
+    studyProgramsLoading: studyProgramsQuery.isLoading,
     dialog,
     deleteDialog,
     handleSubmit,

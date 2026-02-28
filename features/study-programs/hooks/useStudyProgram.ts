@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   createStudyProgram,
   deleteStudyProgram,
+  fetchEducationalProgramOptions,
   fetchFacultyOptions,
   fetchStudyProgramById,
   fetchStudyPrograms,
@@ -13,6 +14,7 @@ import {
   StudyProgram,
   StudyProgramFilters,
   StudyProgramsResponse,
+  EducationalProgramOption,
 } from "../types";
 
 export const studyProgramKeys = {
@@ -23,6 +25,8 @@ export const studyProgramKeys = {
   details: () => [...studyProgramKeys.all, "detail"] as const,
   detail: (id: string) => [...studyProgramKeys.details(), id] as const,
   faculties: () => [...studyProgramKeys.all, "faculty-options"] as const,
+  educationalPrograms: () =>
+    [...studyProgramKeys.all, "educational-program-options"] as const,
 };
 
 export function useFetchStudyPrograms(filters: Partial<StudyProgramFilters>) {
@@ -44,6 +48,13 @@ export function useFetchFacultyOptions() {
   return useQuery<FacultyOption[]>({
     queryKey: studyProgramKeys.faculties(),
     queryFn: fetchFacultyOptions,
+  });
+}
+
+export function useFetchEducationalProgramOptions() {
+  return useQuery<EducationalProgramOption[]>({
+    queryKey: studyProgramKeys.educationalPrograms(),
+    queryFn: fetchEducationalProgramOptions,
   });
 }
 

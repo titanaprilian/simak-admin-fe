@@ -1,9 +1,10 @@
 "use client";
 
+import { useState, useEffect, useRef } from "react";
 import { useTranslations } from "@/lib/i18n/useTranslation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import { Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,40 +16,145 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { studentFormSchema, type StudentFormData } from "../schema/studentFormSchema";
+import { Role, StudyProgramOption } from "../types";
 
 interface StudentFormProps {
   defaultValues?: Partial<StudentFormData>;
   onSubmit: (data: StudentFormData) => void;
   isLoading?: boolean;
+  roles?: Role[];
+  studyProgramOptions?: StudyProgramOption[];
+  isLoadingStudyPrograms?: boolean;
 }
 
 export function StudentForm({
   defaultValues,
   onSubmit,
   isLoading,
+  roles = [],
+  studyProgramOptions = [],
+  isLoadingStudyPrograms,
 }: StudentFormProps) {
   const t = useTranslations();
+  const isEditMode = !!defaultValues;
+  const [showPassword, setShowPassword] = useState(false);
+  const isSubmittingRef = useRef(false);
+
+  const defaultRoleId = roles.find((r) => r.name === "Mahasiswa")?.id || "";
 
   const form = useForm<StudentFormData>({
     resolver: zodResolver(studentFormSchema),
     defaultValues: defaultValues || {
+      loginId: "",
+      password: "",
       name: "",
       email: "",
       phoneNumber: "",
       address: "",
       birthYear: new Date().getFullYear() - 18,
       cityBirth: "",
-      gender: "male",
+      gender: "male" as const,
       generation: new Date().getFullYear(),
-      jenis: "reguler",
+      yearOfEntry: new Date().getFullYear(),
+      jenis: "reguler" as const,
       kelas: "",
       semester: 1,
+      roleId: defaultRoleId,
+      studyProgramId: "",
       isActive: true,
     },
   });
 
+  const defaultValuesRef = useRef(defaultValues);
+
+  useEffect(() => {
+    if (!isSubmittingRef.current && defaultValues && defaultValuesRef.current !== defaultValues) {
+      defaultValuesRef.current = defaultValues;
+      form.reset(defaultValues);
+    }
+  }, [defaultValues, form]);
+
+  useEffect(() => {
+    if (!isEditMode && defaultRoleId && !form.getValues("roleId")) {
+      form.setValue("roleId", defaultRoleId);
+    }
+  }, [defaultRoleId, isEditMode, form]);
+
+  const handleSubmit = (data: StudentFormData) => {
+    isSubmittingRef.current = true;
+    onSubmit(data);
+  };
+
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+    <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
+      <div className="space-y-2">
+        <Label htmlFor="loginId">{t("user.student.form.nim.label")}</Label>
+        <Input
+          id="loginId"
+          placeholder={t("user.student.form.nim.placeholder")}
+          {...form.register("loginId")}
+        />
+        {form.formState.errors.loginId && (
+          <p className="text-sm text-destructive">{form.formState.errors.loginId.message}</p>
+        )}
+      </div>
+
+      {!isEditMode && (
+        <div className="space-y-2">
+          <Label htmlFor="password">{t("user.student.form.password.label")}</Label>
+          <div className="relative">
+            <Input
+              id="password"
+              type={showPassword ? "text" : "password"}
+              placeholder={t("user.student.form.password.placeholder")}
+              {...form.register("password")}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </div>
+          {form.formState.errors.password && (
+            <p className="text-sm text-destructive">{form.formState.errors.password.message}</p>
+          )}
+          <p className="text-xs text-muted-foreground">
+            {t("user.student.form.password.hint")}
+          </p>
+        </div>
+      )}
+
+      {isEditMode && (
+        <div className="space-y-2">
+          <Label htmlFor="password">{t("user.student.form.password.label")}</Label>
+          <div className="relative">
+            <Input
+              id="password"
+              type={showPassword ? "text" : "password"}
+              placeholder={t("user.student.form.password.placeholderEdit")}
+              {...form.register("password")}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </div>
+          {form.formState.errors.password && (
+            <p className="text-sm text-destructive">{form.formState.errors.password.message}</p>
+          )}
+          <p className="text-xs text-muted-foreground">
+            {t("user.student.form.password.hintEdit")}
+          </p>
+        </div>
+      )}
+
+      <input type="hidden" {...form.register("roleId")} value={form.watch("roleId")} />
+
       <div className="space-y-2">
         <Label htmlFor="name">{t("user.student.form.name.label")}</Label>
         <Input
@@ -155,6 +261,57 @@ export function StudentForm({
           />
           {form.formState.errors.generation && (
             <p className="text-sm text-destructive">{form.formState.errors.generation.message}</p>
+          )}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="yearOfEntry">{t("user.student.form.yearOfEntry.label")}</Label>
+          <Input
+            id="yearOfEntry"
+            type="number"
+            placeholder={t("user.student.form.yearOfEntry.placeholder")}
+            {...form.register("yearOfEntry")}
+          />
+          {form.formState.errors.yearOfEntry && (
+            <p className="text-sm text-destructive">{form.formState.errors.yearOfEntry.message}</p>
+          )}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 gap-4">
+        <div className="space-y-2">
+          <Label htmlFor="yearOfEntry">{t("user.student.form.yearOfEntry.label")}</Label>
+          <Input
+            id="yearOfEntry"
+            type="text"
+            placeholder={t("user.student.form.yearOfEntry.placeholder")}
+            {...form.register("yearOfEntry")}
+          />
+          {form.formState.errors.yearOfEntry && (
+            <p className="text-sm text-destructive">{form.formState.errors.yearOfEntry.message}</p>
+          )}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="studyProgramId">{t("user.student.form.studyProgramId.label")}</Label>
+          <Select
+            value={form.watch("studyProgramId")}
+            onValueChange={(value) => form.setValue("studyProgramId", value)}
+            disabled={isLoadingStudyPrograms}
+          >
+            <SelectTrigger>
+              <SelectValue placeholder={t("user.student.form.studyProgramId.placeholder")} />
+            </SelectTrigger>
+            <SelectContent>
+              {studyProgramOptions.map((sp) => (
+                <SelectItem key={sp.id} value={sp.id}>
+                  {sp.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {form.formState.errors.studyProgramId && (
+            <p className="text-sm text-destructive">{form.formState.errors.studyProgramId.message}</p>
           )}
         </div>
       </div>

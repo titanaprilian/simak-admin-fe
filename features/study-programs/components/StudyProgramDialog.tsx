@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { StudyProgramForm } from "./StudyProgramForm";
 import { StudyProgramView } from "./StudyProgramView";
-import { StudyProgram, StudyProgramDialogMode, FacultyOption } from "../types";
+import { StudyProgram, StudyProgramDialogMode, FacultyOption, EducationalProgramOption } from "../types";
 import { StudyProgramFormData } from "../schema/studyProgramFormSchema";
 import { useFetchStudyProgramById } from "../hooks/useStudyProgram";
 import { studyProgramManagementConfig } from "../config/studyProgramManagement";
@@ -24,6 +24,8 @@ interface StudyProgramDialogProps {
   isLoading?: boolean;
   facultyOptions?: FacultyOption[];
   isLoadingFaculties?: boolean;
+  educationalProgramOptions?: EducationalProgramOption[];
+  isLoadingEducationalPrograms?: boolean;
 }
 
 export function StudyProgramDialog({
@@ -35,6 +37,8 @@ export function StudyProgramDialog({
   isLoading,
   facultyOptions,
   isLoadingFaculties,
+  educationalProgramOptions,
+  isLoadingEducationalPrograms,
 }: StudyProgramDialogProps) {
   const t = useTranslations();
 
@@ -55,12 +59,13 @@ export function StudyProgramDialog({
   const defaultValues: StudyProgramFormData | undefined = studyProgramData
     ? {
         facultyId: studyProgramData.facultyId,
+        educationalProgramId: studyProgramData.educationalProgramId || "",
         code: studyProgramData.code,
         name: studyProgramData.name,
         description: studyProgramData.description || "",
       }
     : mode === "add"
-      ? { facultyId: "", code: "", name: "", description: "" }
+      ? { facultyId: "", educationalProgramId: "", code: "", name: "", description: "" }
       : undefined;
 
   return (
@@ -84,6 +89,7 @@ export function StudyProgramDialog({
           <StudyProgramView
             studyProgram={studyProgramData || selectedStudyProgram}
             facultyOptions={facultyOptions}
+            educationalProgramOptions={educationalProgramOptions}
             isLoading={isViewLoading}
           />
         ) : (
@@ -94,6 +100,8 @@ export function StudyProgramDialog({
             isLoading={isFormLoading}
             facultyOptions={facultyOptions}
             isLoadingFaculties={isLoadingFaculties}
+            educationalProgramOptions={educationalProgramOptions}
+            isLoadingEducationalPrograms={isLoadingEducationalPrograms}
           />
         )}
       </DialogContent>

@@ -1,9 +1,11 @@
 import { ApiAxios } from "@/app/utils/axios";
 import {
   ApiDeleteResponse,
+  ApiEducationalProgramOptionsResponse,
   ApiFacultyOptionsResponse,
   ApiStudyProgramResponse,
   ApiStudyProgramsResponse,
+  EducationalProgramOption,
   FacultyOption,
   StudyProgram,
   StudyProgramFilters,
@@ -57,6 +59,14 @@ export async function fetchFacultyOptions(): Promise<FacultyOption[]> {
   return data.data;
 }
 
+export async function fetchEducationalProgramOptions(): Promise<EducationalProgramOption[]> {
+  const { data } = await ApiAxios.get<ApiEducationalProgramOptionsResponse>(
+    "/educational-programs/options",
+  );
+
+  return data.data;
+}
+
 export async function deleteStudyProgram(
   id: string,
 ): Promise<{ success: boolean; message: string }> {
@@ -75,6 +85,7 @@ export async function createStudyProgram(
 ): Promise<{ studyProgram: StudyProgram; message: string }> {
   const payload = {
     facultyId: data.facultyId,
+    educationalProgramId: data.educationalProgramId,
     code: data.code,
     name: data.name,
     description: data.description || undefined,
@@ -97,6 +108,7 @@ export async function updateStudyProgram(
 ): Promise<{ studyProgram: StudyProgram; message: string }> {
   const payload = {
     facultyId: data.facultyId,
+    educationalProgramId: data.educationalProgramId,
     code: data.code,
     name: data.name,
     description: data.description || undefined,

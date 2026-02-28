@@ -132,6 +132,7 @@
     },
     "fields": {
       "name": "Nama",
+      "nim": "NIM",
       "email": "Email",
       "phoneNumber": "Nomor Telepon",
       "address": "Alamat",
@@ -139,9 +140,11 @@
       "cityBirth": "Kota Lahir",
       "gender": "Jenis Kelamin",
       "generation": "Angkatan",
+      "yearOfEntry": "Tahun Masuk",
       "jenis": "Jenis",
       "kelas": "Kelas",
       "semester": "Semester",
+      "studyProgramId": "Program Studi",
       "isActive": "Status"
     },
     "pagination": {
@@ -149,6 +152,17 @@
       "rows": "Baris"
     },
     "form": {
+      "nim": {
+        "label": "NIM",
+        "placeholder": "Masukkan NIM"
+      },
+      "password": {
+        "label": "Kata Sandi",
+        "placeholder": "Masukkan kata sandi",
+        "placeholderEdit": "Masukkan kata sandi baru (opsional)",
+        "hint": "Kata sandi minimal 6 karakter",
+        "hintEdit": "Kosongkan jika tidak ingin mengubah kata sandi"
+      },
       "name": {
         "label": "Nama Lengkap",
         "placeholder": "Masukkan nama lengkap"
@@ -182,6 +196,14 @@
       "generation": {
         "label": "Angkatan",
         "placeholder": "Masukkan angkatan"
+      },
+      "yearOfEntry": {
+        "label": "Tahun Masuk",
+        "placeholder": "Masukkan tahun masuk"
+      },
+      "studyProgramId": {
+        "label": "Program Studi",
+        "placeholder": "Pilih program studi"
       },
       "jenis": {
         "label": "Jenis",

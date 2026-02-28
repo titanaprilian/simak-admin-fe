@@ -23,6 +23,11 @@ export const studyProgramManagementConfig = {
       icon: Building2,
     },
     {
+      labelKey: "studyProgram.fields.educationalProgram",
+      value: "educationalProgram",
+      icon: BookOpen,
+    },
+    {
       labelKey: "studyProgram.fields.description",
       value: "description",
       icon: BookOpen,
@@ -54,6 +59,10 @@ export const studyProgramManagementConfig = {
     faculty: {
       labelKey: "studyProgram.form.faculty.label",
       placeholderKey: "studyProgram.form.faculty.placeholder",
+    },
+    educationalProgram: {
+      labelKey: "studyProgram.form.educationalProgram.label",
+      placeholderKey: "studyProgram.form.educationalProgram.placeholder",
     },
     code: {
       labelKey: "studyProgram.form.code.label",

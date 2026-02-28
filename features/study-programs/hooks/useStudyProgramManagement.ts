@@ -9,6 +9,7 @@ import { extractApiError } from "@/lib/error";
 import {
   useCreateStudyProgram,
   useDeleteStudyProgram,
+  useFetchEducationalProgramOptions,
   useFetchFacultyOptions,
   useFetchStudyPrograms,
   useUpdateStudyProgram,
@@ -25,6 +26,7 @@ export function useStudyProgramManagement() {
     sortOrder: filters.sortOrder,
   });
   const facultyOptionsQuery = useFetchFacultyOptions();
+  const educationalProgramOptionsQuery = useFetchEducationalProgramOptions();
 
   const deleteStudyProgram = useDeleteStudyProgram();
   const createStudyProgram = useCreateStudyProgram();
@@ -105,6 +107,8 @@ export function useStudyProgramManagement() {
     studyProgramsLoading: studyProgramsQuery.isLoading,
     facultyOptions: facultyOptionsQuery.data,
     facultyOptionsLoading: facultyOptionsQuery.isLoading,
+    educationalProgramOptions: educationalProgramOptionsQuery.data,
+    educationalProgramOptionsLoading: educationalProgramOptionsQuery.isLoading,
     dialog,
     deleteDialog,
     deleteStudyProgram: deleteDialog.openDelete,

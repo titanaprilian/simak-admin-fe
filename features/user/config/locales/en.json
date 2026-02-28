@@ -132,6 +132,7 @@
     },
     "fields": {
       "name": "Name",
+      "nim": "NIM",
       "email": "Email",
       "phoneNumber": "Phone Number",
       "address": "Address",
@@ -139,9 +140,11 @@
       "cityBirth": "City of Birth",
       "gender": "Gender",
       "generation": "Generation",
+      "yearOfEntry": "Year of Entry",
       "jenis": "Type",
       "kelas": "Class",
       "semester": "Semester",
+      "studyProgramId": "Study Program",
       "isActive": "Status"
     },
     "pagination": {
@@ -149,6 +152,17 @@
       "rows": "Rows"
     },
     "form": {
+      "nim": {
+        "label": "NIM",
+        "placeholder": "Enter NIM"
+      },
+      "password": {
+        "label": "Password",
+        "placeholder": "Enter password",
+        "placeholderEdit": "Enter new password (optional)",
+        "hint": "Password must be at least 6 characters",
+        "hintEdit": "Leave blank if you don't want to change the password"
+      },
       "name": {
         "label": "Full Name",
         "placeholder": "Enter full name"
@@ -182,6 +196,14 @@
       "generation": {
         "label": "Generation",
         "placeholder": "Enter generation"
+      },
+      "yearOfEntry": {
+        "label": "Year of Entry",
+        "placeholder": "Enter year of entry"
+      },
+      "studyProgramId": {
+        "label": "Study Program",
+        "placeholder": "Select study program"
       },
       "jenis": {
         "label": "Type",

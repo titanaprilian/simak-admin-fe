@@ -1,19 +1,25 @@
 "use client";
 
 import { useTranslations } from "@/lib/i18n/useTranslation";
-import { FacultyOption, StudyProgram } from "../types";
+import {
+  EducationalProgramOption,
+  FacultyOption,
+  StudyProgram,
+} from "../types";
 import { studyProgramManagementConfig } from "../config/studyProgramManagement";
 import { StudyProgramViewSkeleton } from "./StudyProgramViewSkeleton";
 
 interface StudyProgramViewProps {
   studyProgram: StudyProgram | null | undefined;
   facultyOptions?: FacultyOption[];
+  educationalProgramOptions?: EducationalProgramOption[];
   isLoading?: boolean;
 }
 
 export function StudyProgramView({
   studyProgram,
   facultyOptions,
+  educationalProgramOptions,
   isLoading,
 }: StudyProgramViewProps) {
   const t = useTranslations();
@@ -28,7 +34,13 @@ export function StudyProgramView({
 
   const facultyName =
     facultyOptions?.find((f) => f.id === studyProgram.facultyId)?.name ||
+    studyProgram.faculty?.name ||
     studyProgram.facultyId;
+
+  const educationalProgramName = studyProgram.educationalProgram
+    ? `${studyProgram.educationalProgram.name} - ${studyProgram.educationalProgram.level}`
+    : educationalProgramOptions?.find((ep) => ep.id === studyProgram.educationalProgramId)
+        ?.name || "-";
 
   const fields = studyProgramManagementConfig.viewFields.map((field) => {
     let value: string = "";
@@ -42,6 +54,9 @@ export function StudyProgramView({
         break;
       case "faculty":
         value = facultyName;
+        break;
+      case "educationalProgram":
+        value = educationalProgramName;
         break;
       case "description":
         value = studyProgram.description || "-";

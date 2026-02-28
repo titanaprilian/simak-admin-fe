@@ -30,6 +30,7 @@
     "code": "Código del Programa",
     "name": "Nombre",
     "faculty": "Facultad",
+    "educationalProgram": "Programa Educativo",
     "description": "Descripción"
   },
   "filters": {
@@ -44,6 +45,10 @@
     "faculty": {
       "label": "Facultad",
       "placeholder": "Seleccionar facultad"
+    },
+    "educationalProgram": {
+      "label": "Programa Educativo",
+      "placeholder": "Seleccionar programa educativo"
     },
     "code": {
       "label": "Código del Programa",

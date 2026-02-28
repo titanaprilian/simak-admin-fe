@@ -3,17 +3,35 @@ import { ApiErrorResponse } from "@/lib/types";
 export interface StudyProgram {
   id: string;
   facultyId: string;
+  educationalProgramId?: string;
   code: string;
   name: string;
   description?: string;
   createdAt: string;
   updatedAt: string;
+  faculty?: {
+    id: string;
+    code: string;
+    name: string;
+  };
+  educationalProgram?: {
+    id: string;
+    name: string;
+    level: string;
+  };
+  lecturers?: unknown[];
 }
 
 export interface FacultyOption {
   id: string;
   code: string;
   name: string;
+}
+
+export interface EducationalProgramOption {
+  id: string;
+  name: string;
+  level: string;
 }
 
 export interface ApiStudyProgramsResponse extends ApiErrorResponse {
@@ -32,6 +50,10 @@ export interface ApiStudyProgramResponse extends ApiErrorResponse {
 
 export interface ApiFacultyOptionsResponse extends ApiErrorResponse {
   data: FacultyOption[];
+}
+
+export interface ApiEducationalProgramOptionsResponse extends ApiErrorResponse {
+  data: EducationalProgramOption[];
 }
 
 export interface ApiDeleteResponse extends ApiErrorResponse {

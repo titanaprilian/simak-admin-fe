@@ -19,6 +19,8 @@ function StudyProgramsContent() {
     studyProgramsLoading,
     facultyOptions,
     facultyOptionsLoading,
+    educationalProgramOptions,
+    educationalProgramOptionsLoading,
     dialog,
     deleteDialog,
     deleteStudyProgram,
@@ -65,6 +67,8 @@ function StudyProgramsContent() {
         isLoading={createStudyProgramLoading || updateStudyProgramLoading}
         facultyOptions={facultyOptions}
         isLoadingFaculties={facultyOptionsLoading}
+        educationalProgramOptions={educationalProgramOptions}
+        isLoadingEducationalPrograms={educationalProgramOptionsLoading}
       />
       <DeleteStudyProgramDialog
         studyProgram={deleteDialog.selectedStudyProgram}

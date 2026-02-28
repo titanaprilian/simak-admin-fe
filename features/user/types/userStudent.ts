@@ -1,5 +1,6 @@
 export interface UserStudent {
   id: string;
+  nim: string;
   name: string;
   email: string;
   phoneNumber: string;
@@ -8,15 +9,20 @@ export interface UserStudent {
   cityBirth: string;
   gender: "male" | "female";
   generation: number;
+  yearOfEntry: number;
   jenis: "reguler" | "reguler_transfer";
   kelas: string;
   semester: number;
+  roleId: string;
+  studyProgramId: string;
   isActive: boolean;
   createdAt: string;
   updatedAt: string;
 }
 
 export interface UserStudentFormData {
+  loginId: string;
+  password?: string;
   name: string;
   email: string;
   phoneNumber: string;
@@ -25,9 +31,12 @@ export interface UserStudentFormData {
   cityBirth: string;
   gender: "male" | "female";
   generation: number;
+  yearOfEntry: number;
   jenis: "reguler" | "reguler_transfer";
   kelas: string;
   semester: number;
+  roleId: string;
+  studyProgramId: string;
   isActive: boolean;
 }
 

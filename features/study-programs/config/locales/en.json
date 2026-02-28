@@ -30,6 +30,7 @@
     "code": "Study Program Code",
     "name": "Name",
     "faculty": "Faculty",
+    "educationalProgram": "Educational Program",
     "description": "Description"
   },
   "filters": {
@@ -44,6 +45,10 @@
     "faculty": {
       "label": "Faculty",
       "placeholder": "Select faculty"
+    },
+    "educationalProgram": {
+      "label": "Educational Program",
+      "placeholder": "Select educational program"
     },
     "code": {
       "label": "Study Program Code",

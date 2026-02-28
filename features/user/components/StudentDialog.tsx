@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import { useTranslations } from "@/lib/i18n/useTranslation";
 import {
   Dialog,
@@ -14,6 +13,7 @@ import { userManagementConfig } from "../config/userManagement";
 import type { UserStudent } from "../types/userStudent";
 import type { StudentFormData } from "../schema/studentFormSchema";
 import { useFetchUserStudentById } from "../hooks/useUserStudent";
+import { Role, StudyProgramOption } from "../types";
 
 type StudentDialogMode = "add" | "edit" | "view";
 
@@ -24,6 +24,9 @@ interface StudentDialogProps {
   onClose: () => void;
   onSubmit: (data: StudentFormData) => void;
   isLoading?: boolean;
+  roles?: Role[];
+  studyProgramOptions?: StudyProgramOption[];
+  isLoadingStudyPrograms?: boolean;
 }
 
 export function StudentDialog({
@@ -33,6 +36,9 @@ export function StudentDialog({
   onClose,
   onSubmit,
   isLoading,
+  roles = [],
+  studyProgramOptions = [],
+  isLoadingStudyPrograms,
 }: StudentDialogProps) {
   const t = useTranslations();
 
@@ -58,6 +64,7 @@ export function StudentDialog({
 
   const defaultValues: StudentFormData | undefined = studentData
     ? {
+        loginId: studentData.nim,
         name: studentData.name,
         email: studentData.email,
         phoneNumber: studentData.phoneNumber,
@@ -66,15 +73,19 @@ export function StudentDialog({
         cityBirth: studentData.cityBirth,
         gender: studentData.gender,
         generation: studentData.generation,
+        yearOfEntry: studentData.yearOfEntry,
         jenis: studentData.jenis,
         kelas: studentData.kelas,
         semester: studentData.semester,
+        roleId: studentData.roleId,
+        studyProgramId: studentData.studyProgramId,
         isActive: studentData.isActive,
       }
     : mode === "edit" && studentLoading
     ? undefined
     : selectedStudent
     ? {
+        loginId: selectedStudent.nim,
         name: selectedStudent.name,
         email: selectedStudent.email,
         phoneNumber: selectedStudent.phoneNumber,
@@ -83,9 +94,12 @@ export function StudentDialog({
         cityBirth: selectedStudent.cityBirth,
         gender: selectedStudent.gender,
         generation: selectedStudent.generation,
+        yearOfEntry: selectedStudent.yearOfEntry,
         jenis: selectedStudent.jenis,
         kelas: selectedStudent.kelas,
         semester: selectedStudent.semester,
+        roleId: selectedStudent.roleId,
+        studyProgramId: selectedStudent.studyProgramId,
         isActive: selectedStudent.isActive,
       }
     : undefined;
@@ -119,6 +133,10 @@ export function StudentDialog({
               </div>
             ) : (
               <>
+                <div>
+                  <p className="text-sm font-medium text-muted-foreground">{t("user.student.fields.nim")}</p>
+                  <p className="font-medium">{studentData?.nim || selectedStudent?.nim}</p>
+                </div>
                 <div>
                   <p className="text-sm font-medium text-muted-foreground">{t("user.student.fields.name")}</p>
                   <p className="font-medium">{studentData?.name || selectedStudent?.name}</p>
@@ -159,6 +177,18 @@ export function StudentDialog({
                     <p className="font-medium">{studentData?.generation || selectedStudent?.generation}</p>
                   </div>
                 </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">{t("user.student.fields.yearOfEntry")}</p>
+                    <p className="font-medium">{studentData?.yearOfEntry || selectedStudent?.yearOfEntry}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">{t("user.student.fields.studyProgramId")}</p>
+                    <p className="font-medium">
+                      {studyProgramOptions.find((sp) => sp.id === (studentData?.studyProgramId || selectedStudent?.studyProgramId))?.name || "-"}
+                    </p>
+                  </div>
+                </div>
                 <div className="grid grid-cols-3 gap-4">
                   <div>
                     <p className="text-sm font-medium text-muted-foreground">{t("user.student.fields.jenis")}</p>
@@ -193,6 +223,9 @@ export function StudentDialog({
             defaultValues={defaultValues}
             onSubmit={onSubmit}
             isLoading={isFormLoading}
+            roles={roles}
+            studyProgramOptions={studyProgramOptions}
+            isLoadingStudyPrograms={isLoadingStudyPrograms}
           />
         )}
       </DialogContent>
