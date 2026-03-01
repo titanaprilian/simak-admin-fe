@@ -78,133 +78,130 @@ export function StudentForm({
     if (!isEditMode && defaultRoleId && !form.getValues("roleId")) {
       form.setValue("roleId", defaultRoleId);
     }
-  }, [defaultRoleId, isEditMode, form]);
+  }, [defaultRoleId, isEditMode, form, roles]);
 
   const handleSubmit = (data: StudentFormData) => {
-    isSubmittingRef.current = true;
     onSubmit(data);
   };
 
   return (
-    <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
-      <div className="space-y-2">
-        <Label htmlFor="loginId">{t("user.student.form.nim.label")}</Label>
-        <Input
-          id="loginId"
-          placeholder={t("user.student.form.nim.placeholder")}
-          {...form.register("loginId")}
-        />
-        {form.formState.errors.loginId && (
-          <p className="text-sm text-destructive">{form.formState.errors.loginId.message}</p>
-        )}
-      </div>
-
-      {!isEditMode && (
+    <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4 -mx-6 px-6">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="password">{t("user.student.form.password.label")}</Label>
-          <div className="relative">
-            <Input
-              id="password"
-              type={showPassword ? "text" : "password"}
-              placeholder={t("user.student.form.password.placeholder")}
-              {...form.register("password")}
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-            >
-              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-            </button>
-          </div>
-          {form.formState.errors.password && (
-            <p className="text-sm text-destructive">{form.formState.errors.password.message}</p>
+          <Label htmlFor="loginId">{t("user.student.form.nim.label")}</Label>
+          <Input
+            id="loginId"
+            placeholder={t("user.student.form.nim.placeholder")}
+            {...form.register("loginId")}
+          />
+          {form.formState.errors.loginId && (
+            <p className="text-sm text-destructive">{form.formState.errors.loginId.message}</p>
           )}
-          <p className="text-xs text-muted-foreground">
-            {t("user.student.form.password.hint")}
-          </p>
         </div>
-      )}
 
-      {isEditMode && (
+        {!isEditMode && (
+          <div className="space-y-2">
+            <Label htmlFor="password">{t("user.student.form.password.label")}</Label>
+            <div className="relative">
+              <Input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                placeholder={t("user.student.form.password.placeholder")}
+                {...form.register("password")}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+            {form.formState.errors.password && (
+              <p className="text-sm text-destructive">{form.formState.errors.password.message}</p>
+            )}
+          </div>
+        )}
+
+        {isEditMode && (
+          <div className="space-y-2">
+            <Label htmlFor="password">{t("user.student.form.password.label")}</Label>
+            <div className="relative">
+              <Input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                placeholder={t("user.student.form.password.placeholderEdit")}
+                {...form.register("password")}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+            {form.formState.errors.password && (
+              <p className="text-sm text-destructive">{form.formState.errors.password.message}</p>
+            )}
+          </div>
+        )}
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="password">{t("user.student.form.password.label")}</Label>
-          <div className="relative">
-            <Input
-              id="password"
-              type={showPassword ? "text" : "password"}
-              placeholder={t("user.student.form.password.placeholderEdit")}
-              {...form.register("password")}
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-            >
-              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-            </button>
-          </div>
-          {form.formState.errors.password && (
-            <p className="text-sm text-destructive">{form.formState.errors.password.message}</p>
+          <Label htmlFor="name">{t("user.student.form.name.label")}</Label>
+          <Input
+            id="name"
+            placeholder={t("user.student.form.name.placeholder")}
+            {...form.register("name")}
+          />
+          {form.formState.errors.name && (
+            <p className="text-sm text-destructive">{form.formState.errors.name.message}</p>
           )}
-          <p className="text-xs text-muted-foreground">
-            {t("user.student.form.password.hintEdit")}
-          </p>
         </div>
-      )}
 
-      <input type="hidden" {...form.register("roleId")} value={form.watch("roleId")} />
-
-      <div className="space-y-2">
-        <Label htmlFor="name">{t("user.student.form.name.label")}</Label>
-        <Input
-          id="name"
-          placeholder={t("user.student.form.name.placeholder")}
-          {...form.register("name")}
-        />
-        {form.formState.errors.name && (
-          <p className="text-sm text-destructive">{form.formState.errors.name.message}</p>
-        )}
+        <div className="space-y-2">
+          <Label htmlFor="email">{t("user.student.form.email.label")}</Label>
+          <Input
+            id="email"
+            type="email"
+            placeholder={t("user.student.form.email.placeholder")}
+            {...form.register("email")}
+          />
+          {form.formState.errors.email && (
+            <p className="text-sm text-destructive">{form.formState.errors.email.message}</p>
+          )}
+        </div>
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="email">{t("user.student.form.email.label")}</Label>
-        <Input
-          id="email"
-          type="email"
-          placeholder={t("user.student.form.email.placeholder")}
-          {...form.register("email")}
-        />
-        {form.formState.errors.email && (
-          <p className="text-sm text-destructive">{form.formState.errors.email.message}</p>
-        )}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label htmlFor="phoneNumber">{t("user.student.form.phoneNumber.label")}</Label>
+          <Input
+            id="phoneNumber"
+            placeholder={t("user.student.form.phoneNumber.placeholder")}
+            {...form.register("phoneNumber")}
+          />
+          {form.formState.errors.phoneNumber && (
+            <p className="text-sm text-destructive">{form.formState.errors.phoneNumber.message}</p>
+          )}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="address">{t("user.student.form.address.label")}</Label>
+          <Input
+            id="address"
+            placeholder={t("user.student.form.address.placeholder")}
+            {...form.register("address")}
+          />
+          {form.formState.errors.address && (
+            <p className="text-sm text-destructive">{form.formState.errors.address.message}</p>
+          )}
+        </div>
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="phoneNumber">{t("user.student.form.phoneNumber.label")}</Label>
-        <Input
-          id="phoneNumber"
-          placeholder={t("user.student.form.phoneNumber.placeholder")}
-          {...form.register("phoneNumber")}
-        />
-        {form.formState.errors.phoneNumber && (
-          <p className="text-sm text-destructive">{form.formState.errors.phoneNumber.message}</p>
-        )}
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="address">{t("user.student.form.address.label")}</Label>
-        <Input
-          id="address"
-          placeholder={t("user.student.form.address.placeholder")}
-          {...form.register("address")}
-        />
-        {form.formState.errors.address && (
-          <p className="text-sm text-destructive">{form.formState.errors.address.message}</p>
-        )}
-      </div>
-
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="birthYear">{t("user.student.form.birthYear.label")}</Label>
           <Input
@@ -231,14 +228,14 @@ export function StudentForm({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="gender">{t("user.student.form.gender.label")}</Label>
           <Select
             value={form.watch("gender")}
             onValueChange={(value) => form.setValue("gender", value as "male" | "female")}
           >
-            <SelectTrigger>
+            <SelectTrigger className="w-full">
               <SelectValue placeholder={t("user.student.form.gender.placeholder")} />
             </SelectTrigger>
             <SelectContent>
@@ -263,27 +260,14 @@ export function StudentForm({
             <p className="text-sm text-destructive">{form.formState.errors.generation.message}</p>
           )}
         </div>
+      </div>
 
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="yearOfEntry">{t("user.student.form.yearOfEntry.label")}</Label>
           <Input
             id="yearOfEntry"
             type="number"
-            placeholder={t("user.student.form.yearOfEntry.placeholder")}
-            {...form.register("yearOfEntry")}
-          />
-          {form.formState.errors.yearOfEntry && (
-            <p className="text-sm text-destructive">{form.formState.errors.yearOfEntry.message}</p>
-          )}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-2 gap-4">
-        <div className="space-y-2">
-          <Label htmlFor="yearOfEntry">{t("user.student.form.yearOfEntry.label")}</Label>
-          <Input
-            id="yearOfEntry"
-            type="text"
             placeholder={t("user.student.form.yearOfEntry.placeholder")}
             {...form.register("yearOfEntry")}
           />
@@ -299,7 +283,7 @@ export function StudentForm({
             onValueChange={(value) => form.setValue("studyProgramId", value)}
             disabled={isLoadingStudyPrograms}
           >
-            <SelectTrigger>
+            <SelectTrigger className="w-full">
               <SelectValue placeholder={t("user.student.form.studyProgramId.placeholder")} />
             </SelectTrigger>
             <SelectContent>
@@ -316,14 +300,14 @@ export function StudentForm({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="jenis">{t("user.student.form.jenis.label")}</Label>
           <Select
             value={form.watch("jenis")}
             onValueChange={(value) => form.setValue("jenis", value as "reguler" | "reguler_transfer")}
           >
-            <SelectTrigger>
+            <SelectTrigger className="w-full">
               <SelectValue placeholder={t("user.student.form.jenis.placeholder")} />
             </SelectTrigger>
             <SelectContent>
@@ -349,42 +333,44 @@ export function StudentForm({
         </div>
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="semester">{t("user.student.form.semester.label")}</Label>
-        <Select
-          value={String(form.watch("semester"))}
-          onValueChange={(value) => form.setValue("semester", parseInt(value))}
-        >
-          <SelectTrigger>
-            <SelectValue placeholder={t("user.student.form.semester.placeholder")} />
-          </SelectTrigger>
-          <SelectContent>
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map((s) => (
-              <SelectItem key={s} value={String(s)}>
-                Semester {s}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        {form.formState.errors.semester && (
-          <p className="text-sm text-destructive">{form.formState.errors.semester.message}</p>
-        )}
-      </div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label htmlFor="semester">{t("user.student.form.semester.label")}</Label>
+          <Select
+            value={String(form.watch("semester"))}
+            onValueChange={(value) => form.setValue("semester", parseInt(value))}
+          >
+            <SelectTrigger className="w-full">
+              <SelectValue placeholder={t("user.student.form.semester.placeholder")} />
+            </SelectTrigger>
+            <SelectContent>
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map((s) => (
+                <SelectItem key={s} value={String(s)}>
+                  Semester {s}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {form.formState.errors.semester && (
+            <p className="text-sm text-destructive">{form.formState.errors.semester.message}</p>
+          )}
+        </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="isActive">{t("user.student.form.isActive.label")}</Label>
-        <Select
-          value={form.watch("isActive") ? "true" : "false"}
-          onValueChange={(value) => form.setValue("isActive", value === "true")}
-        >
-          <SelectTrigger>
-            <SelectValue placeholder={t("user.student.form.isActive.label")} />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="true">{t("user.student.form.isActive.active")}</SelectItem>
-            <SelectItem value="false">{t("user.student.form.isActive.inactive")}</SelectItem>
-          </SelectContent>
-        </Select>
+        <div className="space-y-2">
+          <Label htmlFor="isActive">{t("user.student.form.isActive.label")}</Label>
+          <Select
+            value={form.watch("isActive") ? "true" : "false"}
+            onValueChange={(value) => form.setValue("isActive", value === "true")}
+          >
+            <SelectTrigger className="w-full">
+              <SelectValue placeholder={t("user.student.form.isActive.label")} />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="true">{t("user.student.form.isActive.active")}</SelectItem>
+              <SelectItem value="false">{t("user.student.form.isActive.inactive")}</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
       </div>
 
       <div className="flex justify-end gap-2 pt-4">

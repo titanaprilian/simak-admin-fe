@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   fetchUserStudents,
   fetchUserStudentById,
@@ -29,29 +29,35 @@ export function useFetchUserStudentById(id: string | null) {
 }
 
 export function useCreateUserStudent() {
+  const queryClient = useQueryClient();
+
   return useMutation({
     mutationFn: (data: UserStudentFormData) => createUserStudent(data),
     onSuccess: () => {
-      // Invalidation handled by caller
+      queryClient.invalidateQueries({ queryKey: userStudentKeys.all });
     },
   });
 }
 
 export function useUpdateUserStudent() {
+  const queryClient = useQueryClient();
+
   return useMutation({
     mutationFn: ({ id, data }: { id: string; data: UserStudentFormData }) =>
       updateUserStudent(id, data),
     onSuccess: () => {
-      // Invalidation handled by caller
+      queryClient.invalidateQueries({ queryKey: userStudentKeys.all });
     },
   });
 }
 
 export function useDeleteUserStudent() {
+  const queryClient = useQueryClient();
+
   return useMutation({
     mutationFn: (id: string) => deleteUserStudent(id),
     onSuccess: () => {
-      // Invalidation handled by caller
+      queryClient.invalidateQueries({ queryKey: userStudentKeys.all });
     },
   });
 }
