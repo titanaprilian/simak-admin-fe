@@ -4,6 +4,7 @@
     "save": "Simpan",
     "cancel": "Batal",
     "delete": "Hapus",
+    "deleting": "Menghapus...",
     "edit": "Edit",
     "view": "Lihat",
     "add": "Tambah",
@@ -14,6 +15,8 @@
     "active": "Aktif",
     "inactive": "Tidak Aktif",
     "all": "Semua",
+    "allStudyPrograms": "Semua Program Studi",
+    "allYears": "Semua Tahun",
     "noResults": "Tidak ada hasil ditemukan",
     "yes": "Ya",
     "no": "Tidak"

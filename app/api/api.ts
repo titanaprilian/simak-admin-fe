@@ -49,6 +49,7 @@ export const API_ENDPOINTS = {
   LECTURERS: {
     LIST: `${API_URL}/user-lecturers`,
     CREATE: `${API_URL}/user-lecturers`,
+    OPTIONS: `${API_URL}/user-lecturers/options`,
     GET_BY_ID: (id: string) => `${API_URL}/user-lecturers/${id}`,
     UPDATE: (id: string) => `${API_URL}/user-lecturers/${id}`,
     DELETE: (id: string) => `${API_URL}/user-lecturers/${id}`,
@@ -72,5 +73,15 @@ export const API_ENDPOINTS = {
     GET_BY_ID: (id: string) => `${API_URL}/positions/${id}`,
     UPDATE: (id: string) => `${API_URL}/positions/${id}`,
     DELETE: (id: string) => `${API_URL}/positions/${id}`,
+  },
+  ACADEMIC_CLASS: {
+    LIST: `${API_URL}/academic-classes`,
+    CREATE: `${API_URL}/academic-classes`,
+    GET_BY_ID: (id: string) => `${API_URL}/academic-classes/${id}`,
+    UPDATE: (id: string) => `${API_URL}/academic-classes/${id}`,
+    DELETE: (id: string) => `${API_URL}/academic-classes/${id}`,
+    BULK_CREATE: `${API_URL}/academic-classes/bulk`,
+    STUDY_PROGRAM_OPTIONS: `${API_URL}/study-programs/options`,
+    LECTURER_OPTIONS: `${API_URL}/user-lecturers/options`,
   },
 };

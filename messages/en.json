@@ -4,6 +4,7 @@
     "save": "Save",
     "cancel": "Cancel",
     "delete": "Delete",
+    "deleting": "Deleting...",
     "edit": "Edit",
     "view": "View",
     "add": "Add",
@@ -14,6 +15,8 @@
     "active": "Active",
     "inactive": "Inactive",
     "all": "All",
+    "allStudyPrograms": "All Study Programs",
+    "allYears": "All Years",
     "noResults": "No results found",
     "yes": "Yes",
     "no": "No"

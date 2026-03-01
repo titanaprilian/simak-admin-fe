@@ -47,6 +47,10 @@ import positionEn from "@/features/position/config/locales/en.json";
 import positionEs from "@/features/position/config/locales/es.json";
 import positionId from "@/features/position/config/locales/id.json";
 
+import academicClassEn from "@/features/academic-class/config/locales/en.json";
+import academicClassEs from "@/features/academic-class/config/locales/es.json";
+import academicClassId from "@/features/academic-class/config/locales/id.json";
+
 const messages = {
   en: {
     common: commonEn.common,
@@ -60,6 +64,7 @@ const messages = {
     studyProgram: studyProgramEn,
     lecturer: lecturerEn,
     position: positionEn,
+    academicClass: academicClassEn,
   },
   es: {
     common: commonEs.common,
@@ -73,6 +78,7 @@ const messages = {
     studyProgram: studyProgramEs,
     lecturer: lecturerEs,
     position: positionEs,
+    academicClass: academicClassEs,
   },
   id: {
     common: commonId.common,
@@ -86,6 +92,7 @@ const messages = {
     studyProgram: studyProgramId,
     lecturer: lecturerId,
     position: positionId,
+    academicClass: academicClassId,
   },
 };
 

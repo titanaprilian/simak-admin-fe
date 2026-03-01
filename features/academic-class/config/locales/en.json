@@ -1,0 +1,84 @@
+{
+  "pageTitle": "Academic Classes",
+  "description": "Manage academic class records",
+  "filterDescription": "Filter and search academic classes",
+  "searchPlaceholder": "Search by name...",
+  "yearPlaceholder": "Year...",
+  "fields": {
+    "name": "Class Name",
+    "studyProgram": "Study Program",
+    "enrollmentYear": "Enrollment Year",
+    "capacity": "Capacity",
+    "advisorLecturer": "Advisor Lecturer",
+    "createdAt": "Created At"
+  },
+  "add": {
+    "title": "Add Academic Class",
+    "description": "Create a new academic class"
+  },
+  "edit": {
+    "title": "Edit Academic Class",
+    "description": "Update academic class information"
+  },
+  "view": {
+    "title": "Academic Class Details",
+    "description": "View academic class information"
+  },
+  "delete": {
+    "title": "Delete Academic Class",
+    "description": "Are you sure you want to delete this academic class? This action cannot be undone.",
+    "confirmButton": "Delete"
+  },
+  "bulkCreate": {
+    "title": "Bulk Create Academic Classes",
+    "description": "Create multiple academic classes at once",
+    "totalClasses": "Number of Classes",
+    "totalClassesHint": "If totalClasses = 3, system will create A, B, C"
+  },
+  "form": {
+    "name": {
+      "label": "Class Name",
+      "placeholder": "Enter class name"
+    },
+    "studyProgram": {
+      "label": "Study Program",
+      "placeholder": "Select study program"
+    },
+    "enrollmentYear": {
+      "label": "Enrollment Year",
+      "placeholder": "Enter enrollment year",
+      "min": "Year must be 2000 or later"
+    },
+    "capacity": {
+      "label": "Capacity",
+      "placeholder": "Enter capacity",
+      "min": "Capacity must be at least 1"
+    },
+    "advisorLecturer": {
+      "label": "Advisor Lecturer",
+      "placeholder": "Select advisor (optional)"
+    },
+    "resetButton": "Reset",
+    "saveButton": "Save",
+    "savingText": "Saving..."
+  },
+  "table": {
+    "no": "No.",
+    "name": "Class Name",
+    "studyProgram": "Study Program",
+    "enrollmentYear": "Enrollment Year",
+    "capacity": "Capacity",
+    "advisorLecturer": "Advisor Lecturer",
+    "createdAt": "Created At",
+    "actions": "Actions",
+    "noResults": "No academic classes found"
+  },
+  "pagination": {
+    "showing": "Showing",
+    "rows": "rows"
+  },
+  "createSuccess": "Academic class created successfully",
+  "updateSuccess": "Academic class updated successfully",
+  "deleteSuccess": "Academic class deleted successfully",
+  "bulkCreateSuccess": "Academic classes created successfully"
+}

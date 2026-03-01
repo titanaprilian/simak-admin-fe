@@ -1,0 +1,84 @@
+{
+  "pageTitle": "Clases Académicas",
+  "description": "Gestionar registros de clases académicas",
+  "filterDescription": "Filtrar y buscar clases académicas",
+  "searchPlaceholder": "Buscar por nombre...",
+  "yearPlaceholder": "Año...",
+  "fields": {
+    "name": "Nombre de Clase",
+    "studyProgram": "Programa de Estudio",
+    "enrollmentYear": "Año de Matrícula",
+    "capacity": "Capacidad",
+    "advisorLecturer": "Profesor Asesor",
+    "createdAt": "Fecha de Creación"
+  },
+  "add": {
+    "title": "Agregar Clase Académica",
+    "description": "Crear una nueva clase académica"
+  },
+  "edit": {
+    "title": "Editar Clase Académica",
+    "description": "Actualizar información de clase académica"
+  },
+  "view": {
+    "title": "Detalles de Clase Académica",
+    "description": "Ver información de clase académica"
+  },
+  "delete": {
+    "title": "Eliminar Clase Académica",
+    "description": "¿Está seguro de que desea eliminar esta clase académica? Esta acción no se puede deshacer.",
+    "confirmButton": "Eliminar"
+  },
+  "bulkCreate": {
+    "title": "Crear Múltiples Clases Académicas",
+    "description": "Crear múltiples clases académicas a la vez",
+    "totalClasses": "Número de Clases",
+    "totalClassesHint": "Si totalClasses = 3, el sistema creará A, B, C"
+  },
+  "form": {
+    "name": {
+      "label": "Nombre de Clase",
+      "placeholder": "Ingrese nombre de clase"
+    },
+    "studyProgram": {
+      "label": "Programa de Estudio",
+      "placeholder": "Seleccionar programa de estudio"
+    },
+    "enrollmentYear": {
+      "label": "Año de Matrícula",
+      "placeholder": "Ingrese año de matrícula",
+      "min": "El año debe ser 2000 o posterior"
+    },
+    "capacity": {
+      "label": "Capacidad",
+      "placeholder": "Ingrese capacidad",
+      "min": "La capacidad debe ser al menos 1"
+    },
+    "advisorLecturer": {
+      "label": "Profesor Asesor",
+      "placeholder": "Seleccionar asesor (opcional)"
+    },
+    "resetButton": "Restablecer",
+    "saveButton": "Guardar",
+    "savingText": "Guardando..."
+  },
+  "table": {
+    "no": "No.",
+    "name": "Nombre de Clase",
+    "studyProgram": "Programa de Estudio",
+    "enrollmentYear": "Año de Matrícula",
+    "capacity": "Capacidad",
+    "advisorLecturer": "Profesor Asesor",
+    "createdAt": "Fecha de Creación",
+    "actions": "Acciones",
+    "noResults": "No se encontraron clases académicas"
+  },
+  "pagination": {
+    "showing": "Mostrando",
+    "rows": "filas"
+  },
+  "createSuccess": "Clase académica creada exitosamente",
+  "updateSuccess": "Clase académica actualizada exitosamente",
+  "deleteSuccess": "Clase académica eliminada exitosamente",
+  "bulkCreateSuccess": "Clases académicas creadas exitosamente"
+}

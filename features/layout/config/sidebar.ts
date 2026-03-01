@@ -6,6 +6,7 @@ import {
   Building2,
   BookOpen,
   Briefcase,
+  GraduationCap,
 } from "lucide-react";
 
 /**
@@ -67,6 +68,18 @@ export const sidebarConfig: SidebarNavItem[] = [
     labelKey: "navigation.dashboard",
     icon: LayoutDashboard,
     href: "/dashboard",
+  },
+  {
+    labelKey: "navigation.academic",
+    icon: GraduationCap,
+    children: [
+      {
+        labelKey: "navigation.academicClasses",
+        icon: BookOpen,
+        href: "/academic-classes",
+        feature: "academic_class_management",
+      },
+    ],
   },
   {
     labelKey: "navigation.management",

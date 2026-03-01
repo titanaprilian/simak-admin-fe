@@ -63,9 +63,11 @@ const NavItem = ({
       // If no feature is specified, show the item
       if (!child.feature) return true;
       // Check if user has read permission for this feature
+      // During loading, show all items to prevent hydration mismatch
+      if (isLoadingPermissions) return true;
       return canRead(child.feature);
     });
-  }, [item.children, canRead]);
+  }, [item.children, canRead, isLoadingPermissions]);
 
   React.useEffect(() => {
     if (hasActiveDescendant) {
@@ -74,6 +76,7 @@ const NavItem = ({
   }, [hasActiveDescendant]);
 
   // Don't render if this item requires a permission the user doesn't have
+  // During loading, show all items to prevent hydration mismatch
   if (item.feature && !isLoadingPermissions) {
     const hasPermission = canRead(item.feature);
     if (!hasPermission) return null;

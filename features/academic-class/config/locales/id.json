@@ -1,0 +1,84 @@
+{
+  "pageTitle": "Kelas Akademik",
+  "description": "Kelola catatan kelas akademik",
+  "filterDescription": "Filter dan cari kelas akademik",
+  "searchPlaceholder": "Cari berdasarkan nama...",
+  "yearPlaceholder": "Tahun...",
+  "fields": {
+    "name": "Nama Kelas",
+    "studyProgram": "Program Studi",
+    "enrollmentYear": "Tahun Masuk",
+    "capacity": "Kapasitas",
+    "advisorLecturer": "Dosen Pembimbing",
+    "createdAt": "Tanggal Dibuat"
+  },
+  "add": {
+    "title": "Tambah Kelas Akademik",
+    "description": "Buat kelas akademik baru"
+  },
+  "edit": {
+    "title": "Edit Kelas Akademik",
+    "description": "Perbarui informasi kelas akademik"
+  },
+  "view": {
+    "title": "Detail Kelas Akademik",
+    "description": "Lihat informasi kelas akademik"
+  },
+  "delete": {
+    "title": "Hapus Kelas Akademik",
+    "description": "Apakah Anda yakin ingin menghapus kelas akademik ini? Tindakan ini tidak dapat dibatalkan.",
+    "confirmButton": "Hapus"
+  },
+  "bulkCreate": {
+    "title": "Buat Banyak Kelas Akademik",
+    "description": "Buat banyak kelas akademik sekaligus",
+    "totalClasses": "Jumlah Kelas",
+    "totalClassesHint": "Jika totalClasses = 3, sistem akan membuat A, B, C"
+  },
+  "form": {
+    "name": {
+      "label": "Nama Kelas",
+      "placeholder": "Masukkan nama kelas"
+    },
+    "studyProgram": {
+      "label": "Program Studi",
+      "placeholder": "Pilih program studi"
+    },
+    "enrollmentYear": {
+      "label": "Tahun Masuk",
+      "placeholder": "Masukkan tahun masuk",
+      "min": "Tahun harus 2000 atau lebih"
+    },
+    "capacity": {
+      "label": "Kapasitas",
+      "placeholder": "Masukkan kapasitas",
+      "min": "Kapasitas harus minimal 1"
+    },
+    "advisorLecturer": {
+      "label": "Dosen Pembimbing",
+      "placeholder": "Pilih pembimbing (opsional)"
+    },
+    "resetButton": "Reset",
+    "saveButton": "Simpan",
+    "savingText": "Menyimpan..."
+  },
+  "table": {
+    "no": "No.",
+    "name": "Nama Kelas",
+    "studyProgram": "Program Studi",
+    "enrollmentYear": "Tahun Masuk",
+    "capacity": "Kapasitas",
+    "advisorLecturer": "Dosen Pembimbing",
+    "createdAt": "Tanggal Dibuat",
+    "actions": "Aksi",
+    "noResults": "Tidak ada kelas akademik ditemukan"
+  },
+  "pagination": {
+    "showing": "Menampilkan",
+    "rows": "baris"
+  },
+  "createSuccess": "Kelas akademik berhasil dibuat",
+  "updateSuccess": "Kelas akademik berhasil diperbarui",
+  "deleteSuccess": "Kelas akademik berhasil dihapus",
+  "bulkCreateSuccess": "Kelas akademik berhasil dibuat"
+}
