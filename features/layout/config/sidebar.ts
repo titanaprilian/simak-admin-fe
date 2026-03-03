@@ -7,6 +7,7 @@ import {
   BookOpen,
   Briefcase,
   GraduationCap,
+  Calendar,
 } from "lucide-react";
 
 /**
@@ -78,6 +79,12 @@ export const sidebarConfig: SidebarNavItem[] = [
         icon: BookOpen,
         href: "/academic-classes",
         feature: "academic_class_management",
+      },
+      {
+        labelKey: "navigation.academicTerms",
+        icon: Calendar,
+        href: "/academic-terms",
+        feature: "academic_term_management",
       },
     ],
   },

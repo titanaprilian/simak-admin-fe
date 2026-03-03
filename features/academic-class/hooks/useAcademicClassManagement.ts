@@ -11,7 +11,33 @@ import {
   fetchStudyProgramOptions,
   fetchLecturerOptions,
 } from "../services/academicClassApi";
-import type { AcademicClassFilters, BulkCreateAcademicClassPayload, AcademicClass } from "../types/academicClass";
+import type {
+  AcademicClassFilters,
+  BulkCreateAcademicClassPayload,
+  AcademicClass,
+} from "../types/academicClass";
+
+interface ApiError {
+  response?: {
+    data?: {
+      message?: string;
+      issues?: Array<{ field: string; message: string }>;
+    };
+  };
+}
+
+const handleApiError = (error: Error) => {
+  const err = error as ApiError;
+  const issues = err.response?.data?.issues;
+
+  if (issues && issues.length > 0) {
+    issues.forEach((issue) => {
+      toast.error(`${issue.field}: ${issue.message}`);
+    });
+  } else {
+    toast.error(err.response?.data?.message || error.message);
+  }
+};
 
 export const academicClassKeys = {
   all: ["academic-classes"] as const,
@@ -69,7 +95,7 @@ export function useCreateAcademicClass() {
       toast.success(response.message);
     },
     onError: (error: Error) => {
-      toast.error(error.message);
+      handleApiError(error);
     },
   });
 }
@@ -93,7 +119,7 @@ export function useUpdateAcademicClass() {
       toast.success(response.message);
     },
     onError: (error: Error) => {
-      toast.error(error.message);
+      handleApiError(error);
     },
   });
 }
@@ -108,7 +134,7 @@ export function useDeleteAcademicClass() {
       toast.success(response.message);
     },
     onError: (error: Error) => {
-      toast.error(error.message);
+      handleApiError(error);
     },
   });
 }
@@ -124,19 +150,23 @@ export function useBulkCreateAcademicClasses() {
       toast.success(response.message);
     },
     onError: (error: Error) => {
-      toast.error(error.message);
+      handleApiError(error);
     },
   });
 }
 
-export function useAcademicClassFilters(initialFilters?: Partial<AcademicClassFilters>) {
+export function useAcademicClassFilters(
+  initialFilters?: Partial<AcademicClassFilters>,
+) {
   const [search, setSearch] = useState(initialFilters?.search || "");
   const [studyProgramId, setStudyProgramId] = useState<string>(
-    initialFilters?.studyProgramId || ""
+    initialFilters?.studyProgramId || "",
   );
-  const [yearSearch, setYearSearch] = useState(initialFilters?.yearSearch || "");
+  const [yearSearch, setYearSearch] = useState(
+    initialFilters?.yearSearch || "",
+  );
   const [page, setPage] = useState(initialFilters?.page || 1);
-  const [limit, setLimit] = useState(initialFilters?.limit || 10);
+  const [limit, setLimit] = useState(initialFilters?.limit || 5);
 
   const [debouncedSearch, setDebouncedSearch] = useState(search);
   const [debouncedYearSearch, setDebouncedYearSearch] = useState(yearSearch);
@@ -244,7 +274,8 @@ export function useAcademicClassDialog() {
 
 export const useAcademicClassDeleteDialog = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedAcademicClass, setSelectedAcademicClass] = useState<AcademicClass | null>(null);
+  const [selectedAcademicClass, setSelectedAcademicClass] =
+    useState<AcademicClass | null>(null);
 
   const openDelete = useCallback((academicClass: AcademicClass) => {
     setSelectedAcademicClass(academicClass);

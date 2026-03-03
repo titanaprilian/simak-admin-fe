@@ -1,0 +1,84 @@
+{
+  "pageTitle": "Academic Terms",
+  "description": "Manage academic term records",
+  "filterDescription": "Filter and search academic terms",
+  "searchPlaceholder": "Search by academic year...",
+  "fields": {
+    "academicYear": "Academic Year",
+    "termType": "Term Type",
+    "termOrder": "Term Order",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "isActive": "Active",
+    "createdAt": "Created At"
+  },
+  "add": {
+    "title": "Add Academic Term",
+    "description": "Create a new academic term"
+  },
+  "edit": {
+    "title": "Edit Academic Term",
+    "description": "Update academic term information"
+  },
+  "view": {
+    "title": "Academic Term Details",
+    "description": "View academic term information"
+  },
+  "delete": {
+    "title": "Delete Academic Term",
+    "description": "Are you sure you want to delete this academic term? This action cannot be undone.",
+    "confirmButton": "Delete"
+  },
+  "form": {
+    "academicYear": {
+      "label": "Academic Year",
+      "placeholder": "Enter academic year (e.g., 2024/2025)"
+    },
+    "termType": {
+      "label": "Term Type",
+      "placeholder": "Select term type"
+    },
+    "termOrder": {
+      "label": "Term Order",
+      "placeholder": "Leave empty to auto-generate",
+      "tooltip": "If not provided, the system will automatically calculate the term order based on the chronological sequence of academic terms."
+    },
+    "startDate": {
+      "label": "Start Date",
+      "placeholder": "Select start date"
+    },
+    "endDate": {
+      "label": "End Date",
+      "placeholder": "Select end date"
+    },
+    "isActive": {
+      "label": "Active"
+    },
+    "activeWarning": "Setting this term as active will deactivate other terms.",
+    "resetButton": "Reset",
+    "saveButton": "Save",
+    "savingText": "Saving..."
+  },
+  "table": {
+    "no": "No.",
+    "academicYear": "Academic Year",
+    "termType": "Term Type",
+    "termOrder": "Term Order",
+    "termOrderTooltip": "Term order represents the chronological sequence of academic terms. It increases continuously and is used to calculate student semester progression.",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "isActive": "Active",
+    "isActiveValue": "Active",
+    "isInactiveValue": "Inactive",
+    "actions": "Actions",
+    "noResults": "No academic terms found",
+    "allStatus": "All Status"
+  },
+  "pagination": {
+    "showing": "Showing {start} to {end} of {total} entries",
+    "rows": "rows"
+  },
+  "createSuccess": "Academic term created successfully",
+  "updateSuccess": "Academic term updated successfully",
+  "deleteSuccess": "Academic term deleted successfully"
+}

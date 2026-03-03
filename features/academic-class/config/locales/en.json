@@ -74,7 +74,7 @@
     "noResults": "No academic classes found"
   },
   "pagination": {
-    "showing": "Showing",
+    "showing": "Showing {start} to {end} of {total}",
     "rows": "rows"
   },
   "createSuccess": "Academic class created successfully",

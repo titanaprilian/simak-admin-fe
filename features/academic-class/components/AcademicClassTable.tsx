@@ -109,7 +109,10 @@ export function AcademicClassTable({
   return (
     <Card>
       <CardContent className="p-0">
-        <div ref={tableRef} className="relative hidden w-full overflow-auto md:block">
+        <div
+          ref={tableRef}
+          className="relative hidden w-full overflow-auto md:block"
+        >
           <Table className="w-full">
             <TableHeader>
               <TableRow>

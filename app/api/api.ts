@@ -84,4 +84,12 @@ export const API_ENDPOINTS = {
     STUDY_PROGRAM_OPTIONS: `${API_URL}/study-programs/options`,
     LECTURER_OPTIONS: `${API_URL}/user-lecturers/options`,
   },
+  ACADEMIC_TERM: {
+    LIST: `${API_URL}/academic-terms`,
+    OPTIONS: `${API_URL}/academic-terms/options`,
+    CREATE: `${API_URL}/academic-terms`,
+    GET_BY_ID: (id: string) => `${API_URL}/academic-terms/${id}`,
+    UPDATE: (id: string) => `${API_URL}/academic-terms/${id}`,
+    DELETE: (id: string) => `${API_URL}/academic-terms/${id}`,
+  },
 };

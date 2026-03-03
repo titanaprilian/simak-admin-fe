@@ -74,7 +74,7 @@
     "noResults": "Tidak ada kelas akademik ditemukan"
   },
   "pagination": {
-    "showing": "Menampilkan",
+    "showing": "Menampilkan {start} hingga {end} dari {total}",
     "rows": "baris"
   },
   "createSuccess": "Kelas akademik berhasil dibuat",

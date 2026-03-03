@@ -1,0 +1,84 @@
+{
+  "pageTitle": "Períodos Académicos",
+  "description": "Gestionar registros de períodos académicos",
+  "filterDescription": "Filtrar y buscar períodos académicos",
+  "searchPlaceholder": "Buscar por año académico...",
+  "fields": {
+    "academicYear": "Año Académico",
+    "termType": "Tipo de Período",
+    "termOrder": "Orden del Período",
+    "startDate": "Fecha de Inicio",
+    "endDate": "Fecha de Fin",
+    "isActive": "Activo",
+    "createdAt": "Fecha de Creación"
+  },
+  "add": {
+    "title": "Agregar Período Académico",
+    "description": "Crear un nuevo período académico"
+  },
+  "edit": {
+    "title": "Editar Período Académico",
+    "description": "Actualizar información del período académico"
+  },
+  "view": {
+    "title": "Detalles del Período Académico",
+    "description": "Ver información del período académico"
+  },
+  "delete": {
+    "title": "Eliminar Período Académico",
+    "description": "¿Está seguro de que desea eliminar este período académico? Esta acción no se puede deshacer.",
+    "confirmButton": "Eliminar"
+  },
+  "form": {
+    "academicYear": {
+      "label": "Año Académico",
+      "placeholder": "Ingrese el año académico (ej. 2024/2025)"
+    },
+    "termType": {
+      "label": "Tipo de Período",
+      "placeholder": "Seleccione el tipo de período"
+    },
+    "termOrder": {
+      "label": "Orden del Período",
+      "placeholder": "Déjelo vacío para generar automáticamente",
+      "tooltip": "Si no se proporciona, el sistema calculará automáticamente el orden del período según la secuencia cronológica."
+    },
+    "startDate": {
+      "label": "Fecha de Inicio",
+      "placeholder": "Seleccione la fecha de inicio"
+    },
+    "endDate": {
+      "label": "Fecha de Fin",
+      "placeholder": "Seleccione la fecha de fin"
+    },
+    "isActive": {
+      "label": "Activo"
+    },
+    "activeWarning": "Establecer este período como activo desactivará otros períodos.",
+    "resetButton": "Restablecer",
+    "saveButton": "Guardar",
+    "savingText": "Guardando..."
+  },
+  "table": {
+    "no": "No.",
+    "academicYear": "Año Académico",
+    "termType": "Tipo de Período",
+    "termOrder": "Orden del Período",
+    "termOrderTooltip": "El orden del período representa la secuencia cronológica de los períodos académicos. Aumenta continuamente y se utiliza para calcular la progresión del semestre de los estudiantes.",
+    "startDate": "Fecha de Inicio",
+    "endDate": "Fecha de Fin",
+    "isActive": "Activo",
+    "isActiveValue": "Activo",
+    "isInactiveValue": "Inactivo",
+    "actions": "Acciones",
+    "noResults": "No se encontraron períodos académicos",
+    "allStatus": "Todos los estados"
+  },
+  "pagination": {
+    "showing": "Mostrando {start} a {end} de {total} registros",
+    "rows": "filas"
+  },
+  "createSuccess": "Período académico creado exitosamente",
+  "updateSuccess": "Período académico actualizado exitosamente",
+  "deleteSuccess": "Período académico eliminado exitosamente"
+}

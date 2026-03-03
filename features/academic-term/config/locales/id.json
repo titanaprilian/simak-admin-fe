@@ -1,0 +1,84 @@
+{
+  "pageTitle": "Tahun Akademik",
+  "description": "Kelola catatan tahun akademik",
+  "filterDescription": "Filter dan cari tahun akademik",
+  "searchPlaceholder": "Cari berdasarkan tahun akademik...",
+  "fields": {
+    "academicYear": "Tahun Akademik",
+    "termType": "Jenis Semester",
+    "termOrder": "Urutan Semester",
+    "startDate": "Tanggal Mulai",
+    "endDate": "Tanggal Selesai",
+    "isActive": "Aktif",
+    "createdAt": "Tanggal Dibuat"
+  },
+  "add": {
+    "title": "Tambah Tahun Akademik",
+    "description": "Buat tahun akademik baru"
+  },
+  "edit": {
+    "title": "Edit Tahun Akademik",
+    "description": "Perbarui informasi tahun akademik"
+  },
+  "view": {
+    "title": "Detail Tahun Akademik",
+    "description": "Lihat informasi tahun akademik"
+  },
+  "delete": {
+    "title": "Hapus Tahun Akademik",
+    "description": "Apakah Anda yakin ingin menghapus tahun akademik ini? Tindakan ini tidak dapat dibatalkan.",
+    "confirmButton": "Hapus"
+  },
+  "form": {
+    "academicYear": {
+      "label": "Tahun Akademik",
+      "placeholder": "Masukkan tahun akademik (mis. 2024/2025)"
+    },
+    "termType": {
+      "label": "Jenis Semester",
+      "placeholder": "Pilih jenis semester"
+    },
+    "termOrder": {
+      "label": "Urutan Semester",
+      "placeholder": "Kosongkan untuk dibuat otomatis",
+      "tooltip": "Jika tidak diisi, sistem akan secara otomatis menghitung urutan semester berdasarkan urutan kronologis."
+    },
+    "startDate": {
+      "label": "Tanggal Mulai",
+      "placeholder": "Pilih tanggal mulai"
+    },
+    "endDate": {
+      "label": "Tanggal Selesai",
+      "placeholder": "Pilih tanggal selesai"
+    },
+    "isActive": {
+      "label": "Aktif"
+    },
+    "activeWarning": "Menetapkan semester ini sebagai aktif akan menonaktifkan semester lainnya.",
+    "resetButton": "Reset",
+    "saveButton": "Simpan",
+    "savingText": "Menyimpan..."
+  },
+  "table": {
+    "no": "No.",
+    "academicYear": "Tahun Akademik",
+    "termType": "Jenis Semester",
+    "termOrder": "Urutan Semester",
+    "termOrderTooltip": "Urutan semester mewakili urutan kronologis semester akademik di universitas. Ini terus meningkat dan digunakan untuk menghitung progresi semester mahasiswa.",
+    "startDate": "Tanggal Mulai",
+    "endDate": "Tanggal Selesai",
+    "isActive": "Aktif",
+    "isActiveValue": "Aktif",
+    "isInactiveValue": "Tidak Aktif",
+    "actions": "Aksi",
+    "noResults": "Tidak ada tahun akademik ditemukan",
+    "allStatus": "Semua Status"
+  },
+  "pagination": {
+    "showing": "Menampilkan {start} hingga {end} dari {total} entri",
+    "rows": "baris"
+  },
+  "createSuccess": "Tahun akademik berhasil dibuat",
+  "updateSuccess": "Tahun akademik berhasil diperbarui",
+  "deleteSuccess": "Tahun akademik berhasil dihapus"
+}

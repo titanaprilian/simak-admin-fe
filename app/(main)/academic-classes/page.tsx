@@ -50,63 +50,48 @@ function AcademicClassesContent() {
   const permissions = useFeaturePermissions("academic_class_management");
 
   const handleSubmit = async (data: AcademicClassFormData) => {
-    try {
-      if (dialog.mode === "create") {
-        await createMutation.mutateAsync({
+    if (dialog.mode === "create") {
+      await createMutation.mutateAsync({
+        name: data.name,
+        studyProgramId: data.studyProgramId,
+        enrollmentYear: data.enrollmentYear,
+        capacity: data.capacity,
+        advisorLecturerId: data.advisorLecturerId,
+      });
+      dialog.close();
+      filters.setPage(1);
+    } else if (dialog.mode === "edit" && dialog.selectedAcademicClass) {
+      await updateMutation.mutateAsync({
+        id: dialog.selectedAcademicClass.id,
+        data: {
           name: data.name,
           studyProgramId: data.studyProgramId,
           enrollmentYear: data.enrollmentYear,
           capacity: data.capacity,
           advisorLecturerId: data.advisorLecturerId,
-        });
-        dialog.close();
-        filters.setPage(1);
-      } else if (dialog.mode === "edit" && dialog.selectedAcademicClass) {
-        await updateMutation.mutateAsync({
-          id: dialog.selectedAcademicClass.id,
-          data: {
-            name: data.name,
-            studyProgramId: data.studyProgramId,
-            enrollmentYear: data.enrollmentYear,
-            capacity: data.capacity,
-            advisorLecturerId: data.advisorLecturerId,
-          },
-        });
-        dialog.close();
-      }
-    } catch (error: unknown) {
-      const err = error as { response?: { data?: { message?: string } } };
-      toast.error(err.response?.data?.message || "An error occurred");
+        },
+      });
+      dialog.close();
     }
   };
 
   const handleBulkSubmit = async (data: AcademicClassBulkFormData) => {
-    try {
-      await bulkMutation.mutateAsync({
-        studyProgramId: data.studyProgramId,
-        enrollmentYear: data.enrollmentYear,
-        totalClasses: data.totalClasses,
-        capacity: data.capacity,
-      });
-      bulkDialog.close();
-      filters.setPage(1);
-    } catch (error: unknown) {
-      const err = error as { response?: { data?: { message?: string } } };
-      toast.error(err.response?.data?.message || "An error occurred");
-    }
+    await bulkMutation.mutateAsync({
+      studyProgramId: data.studyProgramId,
+      enrollmentYear: data.enrollmentYear,
+      totalClasses: data.totalClasses,
+      capacity: data.capacity,
+    });
+    bulkDialog.close();
+    filters.setPage(1);
   };
 
   const handleDeleteAcademicClass = async (id: string) => {
-    try {
-      await deleteMutation.mutateAsync(id);
-      deleteDialog.close();
-    } catch (error: unknown) {
-      const err = error as { response?: { data?: { message?: string } } };
-      toast.error(err.response?.data?.message || "An error occurred");
-    }
+    await deleteMutation.mutateAsync(id);
+    deleteDialog.close();
   };
 
-  const pagination = academicClassesQuery.data?.meta?.pagination;
+  const pagination = academicClassesQuery.data?.pagination;
 
   return (
     <div className="space-y-6">

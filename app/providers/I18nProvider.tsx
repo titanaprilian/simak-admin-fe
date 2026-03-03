@@ -51,6 +51,10 @@ import academicClassEn from "@/features/academic-class/config/locales/en.json";
 import academicClassEs from "@/features/academic-class/config/locales/es.json";
 import academicClassId from "@/features/academic-class/config/locales/id.json";
 
+import academicTermEn from "@/features/academic-term/config/locales/en.json";
+import academicTermEs from "@/features/academic-term/config/locales/es.json";
+import academicTermId from "@/features/academic-term/config/locales/id.json";
+
 const messages = {
   en: {
     common: commonEn.common,
@@ -65,6 +69,7 @@ const messages = {
     lecturer: lecturerEn,
     position: positionEn,
     academicClass: academicClassEn,
+    academicTerm: academicTermEn,
   },
   es: {
     common: commonEs.common,
@@ -79,6 +84,7 @@ const messages = {
     lecturer: lecturerEs,
     position: positionEs,
     academicClass: academicClassEs,
+    academicTerm: academicTermEs,
   },
   id: {
     common: commonId.common,
@@ -93,6 +99,7 @@ const messages = {
     lecturer: lecturerId,
     position: positionId,
     academicClass: academicClassId,
+    academicTerm: academicTermId,
   },
 };
 

@@ -14,10 +14,10 @@ import type { PositionFormData } from "../schema/positionFormSchema";
 export function usePositionFilters(initialFilters?: Partial<PositionFilters>) {
   const [search, setSearch] = useState(initialFilters?.search || "");
   const [scopeType, setScopeType] = useState<string>(
-    initialFilters?.scopeType || "all"
+    initialFilters?.scopeType || "all",
   );
   const [page, setPage] = useState(initialFilters?.page || 1);
-  const [limit, setLimit] = useState(initialFilters?.limit || 10);
+  const [limit, setLimit] = useState(initialFilters?.limit || 5);
 
   const [debouncedSearch, setDebouncedSearch] = useState(search);
 
@@ -115,7 +115,9 @@ export function usePositionDialog() {
 
 export const usePositionDeleteDialog = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedPosition, setSelectedPosition] = useState<Position | null>(null);
+  const [selectedPosition, setSelectedPosition] = useState<Position | null>(
+    null,
+  );
 
   const openDelete = useCallback((position: Position) => {
     setSelectedPosition(position);
@@ -140,7 +142,8 @@ export function usePositionManagement() {
   const dialog = usePositionDialog();
   const deleteDialog = usePositionDeleteDialog();
 
-  const scopeTypeFilter = filters.scopeType === "all" ? undefined : filters.scopeType as ScopeType;
+  const scopeTypeFilter =
+    filters.scopeType === "all" ? undefined : (filters.scopeType as ScopeType);
 
   const positionsQuery = useFetchPositions({
     search: filters.debouncedSearch,

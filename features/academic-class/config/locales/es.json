@@ -74,7 +74,7 @@
     "noResults": "No se encontraron clases académicas"
   },
   "pagination": {
-    "showing": "Mostrando",
+    "showing": "Mostrando {start} a {end} de {total}",
     "rows": "filas"
   },
   "createSuccess": "Clase académica creada exitosamente",

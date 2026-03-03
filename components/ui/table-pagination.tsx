@@ -29,7 +29,7 @@ export interface TablePaginationProps {
 
 const getPageNumbers = (
   currentPage: number,
-  totalPages: number
+  totalPages: number,
 ): (number | "...")[] => {
   const pages: (number | "...")[] = [];
 
@@ -47,7 +47,7 @@ const getPageNumbers = (
         totalPages - 3,
         totalPages - 2,
         totalPages - 1,
-        totalPages
+        totalPages,
       );
     } else {
       pages.push(
@@ -57,7 +57,7 @@ const getPageNumbers = (
         currentPage,
         currentPage + 1,
         "...",
-        totalPages
+        totalPages,
       );
     }
   }
@@ -109,7 +109,10 @@ export function TablePagination({
     .replace("{total}", String(total));
 
   return (
-    <div ref={paginationRef} className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t px-4 sm:px-6 py-4">
+    <div
+      ref={paginationRef}
+      className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t px-4 sm:px-6 py-4"
+    >
       {/* Showing text - hidden on mobile */}
       <div className="hidden sm:flex items-center gap-2">
         <span className="text-sm text-muted-foreground">
@@ -175,7 +178,7 @@ export function TablePagination({
               >
                 {p}
               </Button>
-            )
+            ),
           )}
 
           <Button

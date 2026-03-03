@@ -29,9 +29,7 @@ export interface PaginationMeta {
 
 export interface AcademicClassListResponse {
   data: AcademicClass[];
-  meta: {
-    pagination: PaginationMeta;
-  };
+  pagination: PaginationMeta;
   message: string;
 }
 
